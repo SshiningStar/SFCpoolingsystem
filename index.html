@@ -1,0 +1,3270 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>학생신앙운동(SFC) 2026 연차별 간사 현황 &amp; 풀링비 지원 통합 관리</title>
+  <!-- Pretendard Webfont -->
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Pretendard', '-apple-system', 'BlinkMacSystemFont', 'system-ui', 'Roboto', 'sans-serif'],
+          },
+          colors: {
+            sfc: {
+              navy: '#093668',
+              blue: '#0E58A8',
+              teal: '#169EB6',
+              light: '#eff6ff',
+              slate: '#F4F8FB',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    :root {
+      --sfc-primary: #0E58A8;
+      --sfc-primary-dark: #093668;
+      --sfc-accent: #169EB6;
+      --sfc-bg: #F4F8FB;
+      --sfc-border: #DCE6F0;
+    }
+    [data-brand-theme="teal"] {
+      --sfc-primary: #169EB6;
+      --sfc-primary-dark: #0D6E80;
+      --sfc-accent: #0E58A8;
+    }
+
+    body {
+      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, Roboto, sans-serif;
+      background-color: var(--sfc-bg);
+      color: #0f172a;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .sfc-brand-gradient {
+      background: linear-gradient(135deg, var(--sfc-primary-dark) 0%, var(--sfc-primary) 55%, var(--sfc-accent) 100%);
+    }
+
+    .sfc-btn-primary {
+      background-color: var(--sfc-primary);
+      color: #ffffff;
+    }
+    .sfc-btn-primary:hover {
+      background-color: var(--sfc-primary-dark);
+    }
+
+    .sfc-slash-card {
+      position: relative;
+      overflow: hidden;
+    }
+    .sfc-slash-card::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 44px;
+      height: 4px;
+      background: linear-gradient(90deg, var(--sfc-primary), var(--sfc-accent));
+      border-bottom-left-radius: 6px;
+    }
+
+    .matrix-scroll::-webkit-scrollbar {
+      height: 8px;
+      width: 8px;
+    }
+    .matrix-scroll::-webkit-scrollbar-track {
+      background: #f1f5f9;
+      border-radius: 4px;
+    }
+    .matrix-scroll::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 4px;
+    }
+    .matrix-scroll::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+
+    .sticky-col-shadow {
+      box-shadow: 4px 0 8px -2px rgba(9, 54, 104, 0.06);
+    }
+
+    @media print {
+      body {
+        background-color: #ffffff !important;
+        font-size: 11px !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .print-break-inside {
+        break-inside: avoid;
+      }
+      .shadow-sm, .shadow-md, .shadow-lg {
+        box-shadow: none !important;
+      }
+      .border {
+        border-color: #cbd5e1 !important;
+      }
+    }
+
+    @keyframes subtleGlow {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(217, 119, 6, 0.25); }
+      50% { box-shadow: 0 0 0 4px rgba(217, 119, 6, 0); }
+    }
+    .badge-new-highlight {
+      animation: subtleGlow 2.5s infinite;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col" data-brand-theme="blue">
+
+  <!-- Top Official SFC Brand Accent Bar -->
+  <div class="h-1.5 w-full sfc-brand-gradient"></div>
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-[100] flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- Header Section with Official SFC CI Logo SVG -->
+  <header class="bg-white border-b border-[#DCE6F0] sticky top-0 z-30 shadow-xs">
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-3 sm:py-3.5">
+      <div class="flex flex-col xl:flex-row xl:items-center xl:justify-between gap-3.5">
+        <!-- Brand CI Lockup (Horizontal Type 2: SFC + 학생신앙운동 + STUDENT FOR CHRIST) & Title -->
+        <div class="flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-4">
+          <div class="flex items-center gap-3 shrink-0">
+            <!-- Custom High-Precision SFC Official Logo SVG (Horizontal Lockup) -->
+            <svg id="header-sfc-logo" class="h-10 sm:h-11 w-auto" viewBox="0 0 360 68" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="SFC 학생신앙운동 STUDENT FOR CHRIST 공식 로고">
+              <!-- S Wordmark (45-degree geometric cuts & rounded curves) -->
+              <path d="M18 10H54L49 20H21C17.5 20 15.5 21.8 15.5 24.5C15.5 27.2 17.5 29 21 29H40C49 29 54 34 54 42.5C54 51.5 48.5 57 38.5 57H6L11 47H37.5C41.2 47 43.2 45.2 43.2 42.2C43.2 39.2 41.2 37.5 37.5 37.5H19C10.5 37.5 5 32.5 5 24.2C5 15.5 10.5 10 18 10Z" fill="var(--sfc-primary)"/>
+              <!-- F Wordmark -->
+              <path d="M62 10H104L99 20H73V29.5H96L91.5 39H73V57H62V10Z" fill="var(--sfc-primary)"/>
+              <!-- C Wordmark -->
+              <path d="M126 10H156L151 20H127C119.5 20 115 25.2 115 33.5C115 41.8 119.5 47 127 47H156L151 57H126C112 57 103.5 47.5 103.5 33.5C103.5 19.5 112 10 126 10Z" fill="var(--sfc-primary)"/>
+              <!-- Korean Logotype: 학생신앙운동 (Distinctive 45-degree slant strokes) -->
+              <text x="168" y="37" fill="var(--sfc-primary)" font-family="Pretendard, sans-serif" font-weight="900" font-size="25" letter-spacing="-0.04em">학생신앙운동</text>
+              <!-- English Sub-logotype: STUDENT FOR CHRIST -->
+              <text x="169" y="53" fill="var(--sfc-accent)" font-family="Pretendard, sans-serif" font-weight="800" font-size="11.2" letter-spacing="0.16em">STUDENT FOR CHRIST</text>
+            </svg>
+            <div class="hidden sm:block h-8 w-px bg-[#DCE6F0]"></div>
+          </div>
+
+          <div>
+            <div class="flex flex-wrap items-center gap-1.5 mb-0.5">
+              <span class="inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-bold bg-[#0E58A8]/10 text-[#0E58A8] border border-[#0E58A8]/20">
+                2026.10.07 기준 (104명)
+              </span>
+              <span id="sync-status-badge" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
+                <span id="sync-status-dot" class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+                <span id="sync-status-text">저장됨 · 준비 완료</span>
+              </span>
+            </div>
+            <h1 class="text-base sm:text-xl font-extrabold text-[#093668] tracking-tight">
+              2026 연차별 간사 현황 &amp; 풀링비 지원 통합 관리
+            </h1>
+          </div>
+        </div>
+
+        <!-- Action Controls & Brand Theme Switcher -->
+        <div class="flex flex-wrap items-center gap-2 no-print">
+          <!-- Brand Theme Switcher (SFC 파랑 / SFC 청록) -->
+          <div class="inline-flex items-center p-0.5 rounded-xl bg-slate-100 border border-[#DCE6F0]" title="SFC 공식 로고 컬러 테마 전환">
+            <button id="theme-btn-blue" onclick="setBrandTheme('blue')" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-[11px] font-bold bg-[#0E58A8] text-white shadow-2xs transition cursor-pointer">
+              <span class="w-2 h-2 rounded-full bg-white"></span>
+              파랑
+            </button>
+            <button id="theme-btn-teal" onclick="setBrandTheme('teal')" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-[11px] font-bold text-slate-600 hover:text-[#169EB6] transition cursor-pointer">
+              <span class="w-2 h-2 rounded-full bg-[#169EB6]"></span>
+              청록
+            </button>
+          </div>
+
+          <!-- Quick Add Support Record Button -->
+          <button onclick="openQuickRecordModal()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold sfc-btn-primary shadow-xs transition cursor-pointer">
+            <i data-lucide="plus-circle" class="w-4 h-4"></i>
+            <span>+ 지원기록 추가</span>
+          </button>
+
+          <!-- Edit Mode Toggle -->
+          <button id="btn-edit-mode" onclick="toggleEditMode()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold text-emerald-950 bg-emerald-50 hover:bg-emerald-100 border border-emerald-300 transition cursor-pointer">
+            <i id="icon-edit-mode" data-lucide="edit-3" class="w-3.5 h-3.5"></i>
+            <span id="label-edit-mode">편집 ON</span>
+          </button>
+
+          <!-- Add Staff Button -->
+          <button id="btn-add-staff" onclick="openAddStaffModal(false)" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 border border-slate-200 transition cursor-pointer">
+            <i data-lucide="user-plus" class="w-3.5 h-3.5 text-[#0E58A8]"></i>
+            <span>+ 간사 추가</span>
+          </button>
+
+          <!-- Manual Save Now Button -->
+          <button onclick="manualSaveNow()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold text-[#093668] bg-sky-50 hover:bg-sky-100 border border-sky-200 transition cursor-pointer" title="현재 상태를 브라우저 및 클라우드에 즉시 저장">
+            <i data-lucide="save" class="w-3.5 h-3.5 text-[#169EB6]"></i>
+            <span>저장</span>
+          </button>
+
+          <!-- Export Updated HTML for GitHub Pages / Sharing -->
+          <button onclick="openShareExportModal()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold text-amber-950 bg-amber-50 hover:bg-amber-100 border border-amber-300 transition cursor-pointer">
+            <i data-lucide="share-2" class="w-3.5 h-3.5 text-amber-700"></i>
+            <span>공유·HTML 저장</span>
+          </button>
+
+          <!-- Settlement Summary Button -->
+          <button onclick="openSettlementModal()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold text-[#0E58A8] bg-blue-50 hover:bg-blue-100 border border-blue-200 transition cursor-pointer">
+            <i data-lucide="file-spreadsheet" class="w-3.5 h-3.5"></i>
+            <span class="hidden md:inline">75회기 결산</span>
+          </button>
+
+          <!-- Print Button -->
+          <button onclick="window.print()" class="inline-flex items-center gap-1.5 px-2.5 py-2 rounded-xl text-xs font-semibold text-white bg-[#093668] hover:bg-[#0E58A8] shadow-xs transition cursor-pointer" title="인쇄 / PDF 저장">
+            <i data-lucide="printer" class="w-3.5 h-3.5"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Container -->
+  <main class="flex-1 max-w-[1440px] w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+
+    <!-- Official SFC Brand Hero Banner & Quick Edit Guide -->
+    <div id="edit-mode-banner" class="sfc-brand-gradient text-white rounded-2xl px-5 py-4 shadow-sm flex flex-col lg:flex-row lg:items-center justify-between gap-4 no-print relative overflow-hidden">
+      <!-- Subtle Geometric Brand Slash Watermark -->
+      <div class="absolute -right-8 -bottom-10 opacity-10 pointer-events-none select-none">
+        <svg class="h-36 w-auto" viewBox="0 0 170 68" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M18 10H54L49 20H21C17.5 20 15.5 21.8 15.5 24.5C15.5 27.2 17.5 29 21 29H40C49 29 54 34 54 42.5C54 51.5 48.5 57 38.5 57H6L11 47H37.5C41.2 47 43.2 45.2 43.2 42.2C43.2 39.2 41.2 37.5 37.5 37.5H19C10.5 37.5 5 32.5 5 24.2C5 15.5 10.5 10 18 10Z" fill="#FFFFFF"/>
+          <path d="M62 10H104L99 20H73V29.5H96L91.5 39H73V57H62V10Z" fill="#FFFFFF"/>
+          <path d="M126 10H156L151 20H127C119.5 20 115 25.2 115 33.5C115 41.8 119.5 47 127 47H156L151 57H126C112 57 103.5 47.5 103.5 33.5C103.5 19.5 112 10 126 10Z" fill="#FFFFFF"/>
+        </svg>
+      </div>
+
+      <div class="flex items-start sm:items-center gap-3 text-xs sm:text-sm font-medium relative z-10">
+        <span class="p-2 rounded-xl bg-white/15 shrink-0">
+          <i data-lucide="sparkles" class="w-4 h-4 text-cyan-200"></i>
+        </span>
+        <div>
+          <div class="font-bold text-white flex items-center gap-2 flex-wrap">
+            <span>학생신앙운동(SFC) 풀링비 &amp; 연차별 간사 현황 통합 대시보드</span>
+            <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-white/20 text-cyan-100">편집 모드 활성</span>
+          </div>
+          <p class="text-xs text-sky-100 mt-0.5">
+            간사 카드를 클릭해 지원기록을 <strong>추가·수정·삭제</strong>하거나 상단 <strong>[+ 지원기록 추가]</strong>로 새 내역을 즉시 등록하고 <strong>index.html</strong>로 저장할 수 있습니다.
+          </p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 shrink-0 self-start lg:self-auto relative z-10">
+        <button onclick="exportBakedHtmlFile()" class="px-3.5 py-2 rounded-xl bg-white hover:bg-sky-50 text-[#093668] text-xs font-extrabold shadow-xs transition cursor-pointer">
+          수정본 index.html 다운로드
+        </button>
+      </div>
+    </div>
+
+    <!-- Summary KPI Cards -->
+    <section class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+      <!-- Card 1: Total Staff -->
+      <div class="bg-white rounded-2xl p-4 sm:p-5 border border-[#DCE6F0] shadow-xs flex flex-col justify-between sfc-slash-card">
+        <div class="flex items-center justify-between mb-2">
+          <span class="text-xs font-bold text-slate-500 uppercase tracking-wider">현황표 등록 간사</span>
+          <span class="w-8 h-8 rounded-xl bg-[#0E58A8]/10 text-[#0E58A8] flex items-center justify-center">
+            <i data-lucide="users" class="w-4 h-4"></i>
+          </span>
+        </div>
+        <div>
+          <div class="flex items-baseline gap-2">
+            <span class="text-2xl sm:text-3xl font-extrabold text-[#093668]" id="kpi-roster-total">104<span class="text-base font-semibold ml-0.5">명</span></span>
+            <span class="text-xs font-medium text-slate-400">2026.10.07 기준</span>
+          </div>
+          <div class="mt-2 pt-2 border-t border-slate-100 flex flex-wrap gap-x-2 gap-y-1 text-xs text-slate-600">
+            <span>신학 <strong class="text-slate-800">55</strong> · 비신학 <strong class="text-slate-800">49</strong></span>
+            <span class="text-slate-300">|</span>
+            <span>남 <strong class="text-slate-800">69</strong> · 여 <strong class="text-slate-800">35</strong></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 2: Domestic & Overseas -->
+      <div class="bg-white rounded-2xl p-4 sm:p-5 border border-[#DCE6F0] shadow-xs flex flex-col justify-between sfc-slash-card">
+        <div class="flex items-center justify-between mb-2">
+          <span class="text-xs font-bold text-slate-500 uppercase tracking-wider">사역지 분포</span>
+          <span class="w-8 h-8 rounded-xl bg-[#169EB6]/10 text-[#169EB6] flex items-center justify-center">
+            <i data-lucide="globe-2" class="w-4 h-4"></i>
+          </span>
+        </div>
+        <div>
+          <div class="flex items-baseline gap-2">
+            <span class="text-2xl sm:text-3xl font-extrabold text-slate-800" id="kpi-domestic-count">국내 93<span class="text-base font-semibold ml-0.5">명</span></span>
+            <span class="text-xs font-bold text-[#169EB6] bg-[#169EB6]/10 px-2 py-0.5 rounded-full" id="kpi-overseas-count">해외·현지 11명</span>
+          </div>
+          <div class="mt-2 pt-2 border-t border-slate-100 flex flex-wrap gap-x-2 text-xs text-slate-600">
+            <span>국내 93 · 해외 9 · 현지 2 (계 104명)</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 3: Pooling Support Beneficiaries & Records -->
+      <div class="bg-white rounded-2xl p-4 sm:p-5 border border-[#DCE6F0] shadow-xs flex flex-col justify-between sfc-slash-card">
+        <div class="flex items-center justify-between mb-2">
+          <span class="text-xs font-bold text-slate-500 uppercase tracking-wider">풀링비 지원 수혜 현황</span>
+          <span class="w-8 h-8 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center">
+            <i data-lucide="heart-handshake" class="w-4 h-4"></i>
+          </span>
+        </div>
+        <div>
+          <div class="flex items-baseline gap-2">
+            <span class="text-2xl sm:text-3xl font-extrabold text-emerald-700" id="kpi-total-beneficiaries">0<span class="text-base font-semibold ml-0.5">명</span></span>
+            <span class="text-xs font-semibold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full" id="kpi-total-records">총 0건 기록</span>
+          </div>
+          <div class="mt-2 pt-2 border-t border-slate-100 flex flex-wrap gap-x-2 text-xs text-slate-600">
+            <span>현황표 내 <strong class="text-slate-800" id="kpi-in-roster-count">0</strong>명</span>
+            <span>·</span>
+            <span>현황표 외 <strong class="text-amber-700" id="kpi-out-roster-count">0</strong>명</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 4: Nov-Dec Sabbatical Highlight -->
+      <div class="bg-gradient-to-br from-amber-50/95 to-orange-50/75 rounded-2xl p-4 sm:p-5 border border-amber-300/90 shadow-xs flex flex-col justify-between">
+        <div class="flex items-center justify-between mb-2">
+          <span class="text-xs font-bold text-amber-900 uppercase tracking-wider flex items-center gap-1.5">
+            <span class="w-2 h-2 rounded-full bg-amber-500 animate-ping"></span>
+            11~12월 안식년 지원 추가
+          </span>
+          <span class="w-8 h-8 rounded-xl bg-amber-100 text-amber-800 flex items-center justify-center">
+            <i data-lucide="sparkles" class="w-4 h-4"></i>
+          </span>
+        </div>
+        <div>
+          <div class="flex flex-wrap gap-1.5 my-1" id="kpi-nov-dec-list">
+            <!-- Dynamically Populated -->
+          </div>
+          <p class="mt-2 pt-1.5 border-t border-amber-200/60 text-[11px] text-amber-800">
+            클릭 시 지원기록 상세 조회·수정·삭제
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- View Switcher Tabs & Filter Toolbar -->
+    <section class="bg-white rounded-2xl border border-[#DCE6F0] shadow-xs p-4 sm:p-5 space-y-4 no-print">
+      <!-- Top Row: View Mode Tabs + Reset -->
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3 border-b border-slate-100 pb-4">
+        <div class="inline-flex p-1 rounded-xl bg-[#F4F8FB] border border-[#DCE6F0] self-start overflow-x-auto max-w-full">
+          <button id="tab-matrix" onclick="switchView('matrix')" class="view-tab active flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold transition whitespace-nowrap bg-[#0E58A8] text-white shadow-xs cursor-pointer">
+            <i data-lucide="table-2" class="w-4 h-4"></i>
+            연차별 매트릭스 뷰
+          </button>
+          <button id="tab-cards" onclick="switchView('cards')" class="view-tab flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold transition whitespace-nowrap text-slate-600 hover:text-[#0E58A8] cursor-pointer">
+            <i data-lucide="layout-grid" class="w-4 h-4"></i>
+            지부별 카드 뷰
+          </button>
+          <button id="tab-category" onclick="switchView('category')" class="view-tab flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold transition whitespace-nowrap text-slate-600 hover:text-[#0E58A8] cursor-pointer">
+            <i data-lucide="layers" class="w-4 h-4"></i>
+            풀링비 항목별 &amp; 결산 뷰
+          </button>
+          <button id="tab-ledger" onclick="switchView('ledger')" class="view-tab flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold transition whitespace-nowrap text-slate-600 hover:text-[#0E58A8] cursor-pointer">
+            <i data-lucide="clipboard-list" class="w-4 h-4"></i>
+            지원기록 관리 대장
+          </button>
+        </div>
+
+        <div class="flex items-center gap-2 self-end lg:self-auto">
+          <span id="filter-result-count" class="text-xs font-semibold text-slate-500"></span>
+          <button onclick="resetFilters()" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 bg-slate-100 hover:bg-slate-200 transition cursor-pointer">
+            <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+            필터 초기화
+          </button>
+        </div>
+      </div>
+
+      <!-- Filter Controls Grid -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+        <!-- Search Input -->
+        <div class="relative">
+          <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+          <input
+            type="text"
+            id="search-input"
+            oninput="applyFilters()"
+            placeholder="간사 이름, 지부, 시기(11월/12월), 메모..."
+            class="w-full pl-9 pr-4 py-2.5 text-sm bg-[#F4F8FB] border border-[#DCE6F0] rounded-xl focus:outline-none focus:ring-2 focus:ring-[#0E58A8]/20 focus:border-[#0E58A8] focus:bg-white transition"
+          />
+        </div>
+
+        <!-- Region Filter -->
+        <div>
+          <select id="region-filter" onchange="applyFilters()" class="w-full px-3.5 py-2.5 text-sm bg-[#F4F8FB] border border-[#DCE6F0] rounded-xl focus:outline-none focus:ring-2 focus:ring-[#0E58A8]/20 focus:border-[#0E58A8] focus:bg-white transition text-slate-700 font-medium">
+            <option value="all">📍 권역 / 지부 전체</option>
+            <option value="hq">본부 및 사역부서 (본부·교회·대학청년·출판·멤버케어·영역)</option>
+            <option value="capital">수도권 (서울남부·서울서부·서울중부·경기서북인천·경기동중부)</option>
+            <option value="chungcheong_jeolla">충청 · 전라권 (충청동부·충청서부·전라·전남동부·전북)</option>
+            <option value="daegu_gyeongbuk">대구 · 경북권 (대구동부·대구서부·경북중부·경북서부·경북동부)</option>
+            <option value="busan_ulsan_gyeongnam">부산 · 울산 · 경남 · 제주권</option>
+            <option value="overseas">해외 지부 (마닐라·일로일로·연변·북경·상해·방콕·일본·몽골·불가리아·우즈벡)</option>
+          </select>
+        </div>
+
+        <!-- Support Category Filter -->
+        <div>
+          <select id="support-filter" onchange="applyFilters()" class="w-full px-3.5 py-2.5 text-sm bg-[#F4F8FB] border border-[#DCE6F0] rounded-xl focus:outline-none focus:ring-2 focus:ring-[#0E58A8]/20 focus:border-[#0E58A8] focus:bg-white transition text-slate-700 font-medium">
+            <option value="all">💳 풀링비 지원 항목 전체</option>
+            <option value="any_support">✨ 풀링비 지원 내역 있는 간사만 보기</option>
+            <option value="nov_dec_sabbatical">🔥 11·12월 안식년 지원 추가 (배재준·안성복·김슬기)</option>
+            <option value="안식년">🌴 안식년</option>
+            <option value="고교학자금">🎓 고교학자금</option>
+            <option value="자녀대학학자금">🏛️ 자녀대학학자금</option>
+            <option value="신학연수">📖 신학연수 (M.div)</option>
+            <option value="일반연수">📚 일반연수 (대학원)</option>
+            <option value="신입간사훈련">🌱 신입간사훈련</option>
+            <option value="육아휴직">👶 육아휴직</option>
+            <option value="수술비">🏥 수술비</option>
+            <option value="건강검진">🩺 건강검진 (75회기 및 누적 32명)</option>
+            <option value="조의금">🕯️ 조의금</option>
+            <option value="컨설팅지원">💼 컨설팅지원</option>
+            <option value="기타">📌 기타</option>
+          </select>
+        </div>
+
+        <!-- Period / Tenure Filter -->
+        <div>
+          <select id="tenure-filter" onchange="applyFilters()" class="w-full px-3.5 py-2.5 text-sm bg-[#F4F8FB] border border-[#DCE6F0] rounded-xl focus:outline-none focus:ring-2 focus:ring-[#0E58A8]/20 focus:border-[#0E58A8] focus:bg-white transition text-slate-700 font-medium">
+            <option value="all">⏳ 연차 구간 전체</option>
+            <option value="16-40">16~40년차 (원로·중견)</option>
+            <option value="13-15">13~15년차</option>
+            <option value="10-12">10~12년차</option>
+            <option value="7-9">7~9년차</option>
+            <option value="4-6">4~6년차</option>
+            <option value="1-3">1~3년차 (신입·초임)</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Color Legend -->
+      <div class="pt-2 border-t border-slate-100 flex flex-wrap items-center gap-1.5 text-[11px]">
+        <span class="font-bold text-slate-500 mr-1">풀링비 뱃지 범례:</span>
+        <span class="px-2 py-0.5 rounded-md font-bold bg-amber-100 text-amber-950 border border-amber-300">안식년 (11·12월 강조)</span>
+        <span class="px-2 py-0.5 rounded-md font-medium bg-blue-50 text-blue-800 border border-blue-200">고교학자금</span>
+        <span class="px-2 py-0.5 rounded-md font-medium bg-indigo-50 text-indigo-800 border border-indigo-200">자녀대학학자금</span>
+        <span class="px-2 py-0.5 rounded-md font-medium bg-purple-50 text-purple-800 border border-purple-200">신학연수</span>
+        <span class="px-2 py-0.5 rounded-md font-medium bg-violet-50 text-violet-800 border border-violet-200">일반연수</span>
+        <span class="px-2 py-0.5 rounded-md font-medium bg-emerald-50 text-emerald-800 border border-emerald-200">신입간사훈련</span>
+        <span class="px-2 py-0.5 rounded-md font-medium bg-pink-50 text-pink-800 border border-pink-200">육아휴직</span>
+        <span class="px-2 py-0.5 rounded-md font-medium bg-rose-50 text-rose-800 border border-rose-200">수술비</span>
+        <span class="px-2 py-0.5 rounded-md font-medium bg-teal-50 text-teal-800 border border-teal-200">건강검진</span>
+        <span class="px-2 py-0.5 rounded-md font-medium bg-slate-100 text-slate-700 border border-slate-200">조의금·컨설팅·기타</span>
+      </div>
+    </section>
+
+    <!-- VIEW 1: MATRIX VIEW -->
+    <section id="view-matrix" class="space-y-6">
+      <div class="bg-white rounded-2xl border border-[#DCE6F0] shadow-xs overflow-hidden">
+        <div class="px-4 sm:px-6 py-3.5 bg-[#F4F8FB] border-b border-[#DCE6F0] flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-xs bg-[#169EB6] rotate-45"></span>
+            <h2 class="text-sm sm:text-base font-extrabold text-[#093668]">2026 연차별 간사 현황 매트릭스 (풀링비 지원 통합)</h2>
+          </div>
+          <span class="text-xs text-slate-500">간사 카드를 클릭하면 지원기록을 바로 추가·수정·삭제할 수 있습니다</span>
+        </div>
+
+        <div class="overflow-x-auto matrix-scroll">
+          <table class="w-full border-collapse text-left min-w-[1120px]">
+            <thead>
+              <tr class="bg-[#093668] text-white text-xs font-semibold tracking-wide">
+                <th class="py-3.5 px-4 sticky left-0 z-20 bg-[#093668] w-[170px] border-r border-white/15">지부 / 부서</th>
+                <th class="py-3.5 px-3 w-[185px] border-r border-white/10">16~40년차</th>
+                <th class="py-3.5 px-3 w-[165px] border-r border-white/10">13~15년차</th>
+                <th class="py-3.5 px-3 w-[165px] border-r border-white/10">10~12년차</th>
+                <th class="py-3.5 px-3 w-[165px] border-r border-white/10">7~9년차</th>
+                <th class="py-3.5 px-3 w-[165px] border-r border-white/10">4~6년차</th>
+                <th class="py-3.5 px-3 w-[175px] border-r border-white/10">1~3년차</th>
+                <th class="py-3.5 px-3 text-center w-[64px]">계</th>
+              </tr>
+            </thead>
+            <tbody id="matrix-tbody" class="divide-y divide-[#DCE6F0] text-sm">
+              <!-- Dynamically Populated -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 2: BRANCH CARDS VIEW -->
+    <section id="view-cards" class="hidden space-y-6">
+      <div id="branch-cards-container" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
+        <!-- Dynamically Populated -->
+      </div>
+    </section>
+
+    <!-- VIEW 3: CATEGORY & SETTLEMENT VIEW -->
+    <section id="view-category" class="hidden space-y-6">
+      <div class="bg-white rounded-2xl border border-[#DCE6F0] shadow-xs p-5 sfc-slash-card">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 mb-4 border-b border-slate-100">
+          <div>
+            <h2 class="text-base sm:text-lg font-extrabold text-[#093668]">75회기 (2025.09~2026.08) 풀링비 &amp; 자녀대학학자금 결산 요약</h2>
+            <p class="text-xs text-slate-500 mt-0.5">결산 기준일: 2026년 8월 마감 + 2026년 11월·12월 안식년 지원비 추가 반영</p>
+          </div>
+          <button onclick="openSettlementModal()" class="text-xs font-bold text-[#0E58A8] hover:underline self-start sm:self-auto cursor-pointer">
+            세부 결산 내역 전체보기 →
+          </button>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+          <div class="p-3.5 rounded-xl bg-[#F4F8FB] border border-[#DCE6F0]">
+            <span class="text-slate-500 font-semibold">간사풀링비 총수입 (이월포함)</span>
+            <div class="text-lg font-extrabold text-[#093668] mt-1">50,090,905원</div>
+            <span class="text-[11px] text-slate-400">전회기이월 34,180,839 + 수입 15,910,066</span>
+          </div>
+          <div class="p-3.5 rounded-xl bg-[#F4F8FB] border border-[#DCE6F0]">
+            <span class="text-slate-500 font-semibold">간사풀링비 총지출 / 현잔액</span>
+            <div class="text-lg font-extrabold text-slate-800 mt-1">21,818,856원</div>
+            <span class="text-[11px] text-emerald-700 font-bold">현잔액: 28,272,049원</span>
+          </div>
+          <div class="p-3.5 rounded-xl bg-[#0E58A8]/5 border border-[#0E58A8]/20">
+            <span class="text-[#0E58A8] font-semibold">자녀대학학자금 기금 총수입</span>
+            <div class="text-lg font-extrabold text-[#0E58A8] mt-1">20,477,050원</div>
+            <span class="text-[11px] text-slate-500">이월 9,787,050 + 풀링비·후원 10,690,000</span>
+          </div>
+          <div class="p-3.5 rounded-xl bg-[#169EB6]/5 border border-[#169EB6]/20">
+            <span class="text-[#169EB6] font-semibold">자녀대학학자금 지출 / 현잔액</span>
+            <div class="text-lg font-extrabold text-slate-800 mt-1">10,002,500원</div>
+            <span class="text-[11px] text-emerald-700 font-bold">현잔액: 10,474,550원 (5가정 지원)</span>
+          </div>
+        </div>
+      </div>
+
+      <div id="category-cards-container" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <!-- Dynamically Populated -->
+      </div>
+    </section>
+
+    <!-- VIEW 4: SUPPORT RECORDS LEDGER (지원기록 관리 대장) -->
+    <section id="view-ledger" class="hidden space-y-4">
+      <div class="bg-white rounded-2xl border border-[#DCE6F0] shadow-xs overflow-hidden">
+        <div class="px-5 py-4 bg-[#F4F8FB] border-b border-[#DCE6F0] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h2 class="text-base sm:text-lg font-extrabold text-[#093668] flex items-center gap-2">
+              <i data-lucide="clipboard-list" class="w-5 h-5 text-[#169EB6]"></i>
+              풀링비 지원기록 통합 관리 대장 (건별 추가 · 수정 · 삭제)
+            </h2>
+            <p class="text-xs text-slate-500 mt-0.5">모든 간사의 개별 지원기록(시기·항목·금액·메모)을 한눈에 관리하고 즉시 수정·삭제할 수 있습니다.</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <select id="ledger-period-filter" onchange="applyFilters()" class="px-3 py-2 rounded-xl border border-[#DCE6F0] bg-white text-xs font-semibold text-slate-700">
+              <option value="all">📅 지급 시기/회기 전체</option>
+            </select>
+            <button onclick="openQuickRecordModal()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold sfc-btn-primary shadow-2xs transition cursor-pointer">
+              <i data-lucide="plus" class="w-4 h-4"></i>
+              새 지원기록 등록
+            </button>
+          </div>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse min-w-[820px]">
+            <thead>
+              <tr class="bg-[#093668] text-white text-xs font-semibold">
+                <th class="py-3 px-4 w-[110px]">지급 시기/회기</th>
+                <th class="py-3 px-3 w-[125px]">지원 항목</th>
+                <th class="py-3 px-3 w-[110px]">대상 간사</th>
+                <th class="py-3 px-3 w-[140px]">소속 지부/구분</th>
+                <th class="py-3 px-3 w-[115px] text-right">지원 금액</th>
+                <th class="py-3 px-3">상세 메모 / 비고</th>
+                <th class="py-3 px-4 w-[130px] text-center">관리 (수정/삭제)</th>
+              </tr>
+            </thead>
+            <tbody id="ledger-tbody" class="divide-y divide-[#DCE6F0] text-xs sm:text-sm">
+              <!-- Dynamically Populated -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- DEDICATED SECTION: Out-of-Roster Beneficiaries (현황표 외 풀링비 수혜 간사) -->
+    <section id="out-of-roster-section" class="bg-white rounded-2xl border-2 border-amber-300/90 shadow-xs overflow-hidden print-break-inside">
+      <div class="px-5 py-4 bg-gradient-to-r from-amber-50 to-orange-50/70 border-b border-amber-200/80 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="px-2.5 py-0.5 rounded-md text-[11px] font-bold bg-amber-600 text-white">현황표 외 그룹</span>
+            <h2 class="text-base sm:text-lg font-extrabold text-amber-950">현황표 외 풀링비 수혜 간사 (안식년 · 휴직 · 연수 · 건강검진 등)</h2>
+          </div>
+          <p class="text-xs text-amber-800/90 mt-1">
+            2026.10.07 연차별 간사 현황표에는 미기재되어 있으나, 75회기 풀링비 및 11·12월 안식년 지원 내역에 포함된 수혜자 명단입니다.
+          </p>
+        </div>
+        <div class="flex items-center gap-2 self-start sm:self-auto">
+          <span class="text-xs font-bold text-amber-900 bg-white px-3 py-1.5 rounded-xl border border-amber-200" id="out-roster-badge-count">
+            총 0명
+          </span>
+          <button onclick="openAddStaffModal(true)" class="px-3 py-1.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold transition cursor-pointer">
+            + 현황표 외 인원 추가
+          </button>
+        </div>
+      </div>
+
+      <div id="out-of-roster-grid" class="p-4 sm:p-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3.5">
+        <!-- Dynamically Populated -->
+      </div>
+    </section>
+
+    <!-- RECENT CHANGE LOG SECTION (Audit Trail) -->
+    <section class="bg-white rounded-2xl border border-[#DCE6F0] shadow-xs p-4 sm:p-5 no-print">
+      <div class="flex items-center justify-between mb-3">
+        <div class="flex items-center gap-2">
+          <i data-lucide="history" class="w-4 h-4 text-[#0E58A8]"></i>
+          <h3 class="text-sm font-extrabold text-[#093668]">최근 저장 및 변경 이력</h3>
+        </div>
+        <span class="text-[11px] text-slate-400">브라우저 자동 저장 + 클라우드 동기화</span>
+      </div>
+      <div id="audit-log-list" class="space-y-1.5 text-xs text-slate-600 max-h-36 overflow-y-auto">
+        <p class="text-slate-400">변경 이력을 불러오는 중입니다...</p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Official Branded Footer -->
+  <footer class="bg-white border-t border-[#DCE6F0] mt-12 py-8 text-xs text-slate-500">
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <!-- Compact SFC Horizontal Lockup SVG -->
+        <svg class="h-8 w-auto" viewBox="0 0 360 68" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="SFC 학생신앙운동">
+          <path d="M18 10H54L49 20H21C17.5 20 15.5 21.8 15.5 24.5C15.5 27.2 17.5 29 21 29H40C49 29 54 34 54 42.5C54 51.5 48.5 57 38.5 57H6L11 47H37.5C41.2 47 43.2 45.2 43.2 42.2C43.2 39.2 41.2 37.5 37.5 37.5H19C10.5 37.5 5 32.5 5 24.2C5 15.5 10.5 10 18 10Z" fill="var(--sfc-primary)"/>
+          <path d="M62 10H104L99 20H73V29.5H96L91.5 39H73V57H62V10Z" fill="var(--sfc-primary)"/>
+          <path d="M126 10H156L151 20H127C119.5 20 115 25.2 115 33.5C115 41.8 119.5 47 127 47H156L151 57H126C112 57 103.5 47.5 103.5 33.5C103.5 19.5 112 10 126 10Z" fill="var(--sfc-primary)"/>
+          <text x="168" y="37" fill="var(--sfc-primary)" font-family="Pretendard, sans-serif" font-weight="900" font-size="25" letter-spacing="-0.04em">학생신앙운동</text>
+          <text x="169" y="53" fill="var(--sfc-accent)" font-family="Pretendard, sans-serif" font-weight="800" font-size="11.2" letter-spacing="0.16em">STUDENT FOR CHRIST</text>
+        </svg>
+      </div>
+      <div class="text-center sm:text-right">
+        <p class="font-bold text-[#093668]">학생신앙운동 (SFC) 본부 · 2026 연차별 간사 현황 및 풀링비 지원 통합 관리 시스템</p>
+        <p class="mt-0.5 text-[11px]">기준 데이터: 2026.10.07 연차별 간사 현황(104명) / 75회기 결산 / 2026년 11·12월 안식년 지원비 추가 내역</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 1: PERSON DETAIL & SUPPORT RECORD MANAGER MODAL                 -->
+  <!-- ===================================================================== -->
+  <div id="person-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/50 backdrop-blur-xs" onclick="if(event.target===this) hidePersonModal()">
+    <div class="bg-white rounded-2xl max-w-3xl w-full shadow-2xl border border-[#DCE6F0] overflow-hidden flex flex-col max-h-[92vh]" onclick="event.stopPropagation()">
+      <!-- Modal Header -->
+      <div class="px-6 py-4 bg-[#093668] text-white flex items-center justify-between shrink-0">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-white/15 flex items-center justify-center font-bold text-lg" id="pm-avatar">간</div>
+          <div>
+            <div class="flex items-center gap-2 flex-wrap">
+              <h3 class="text-lg font-bold" id="pm-title-name">간사명</h3>
+              <span id="pm-role-badge" class="hidden px-2 py-0.5 rounded-full text-[11px] font-semibold bg-cyan-400/20 text-cyan-200 border border-cyan-300/30">직책</span>
+              <span id="pm-mode-badge" class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-white/15 text-white">지원기록 관리</span>
+            </div>
+            <p class="text-xs text-sky-200 mt-0.5" id="pm-subtitle">소속 지부 · 연차 정보</p>
+          </div>
+        </div>
+        <button onclick="hidePersonModal()" class="p-1.5 rounded-lg text-slate-300 hover:text-white hover:bg-white/10 transition cursor-pointer">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <!-- Modal Body -->
+      <div class="p-6 overflow-y-auto space-y-5 flex-1">
+        <!-- VIEW & RECORD MANAGEMENT CONTENT -->
+        <div id="pm-view-body" class="space-y-5">
+          <!-- Basic Info Cards -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+            <div class="p-3 rounded-xl bg-[#F4F8FB] border border-[#DCE6F0]">
+              <span class="text-slate-400 block mb-0.5">소속 지부 / 구분</span>
+              <span class="font-bold text-slate-800 text-sm" id="pm-branch-detail">-</span>
+            </div>
+            <div class="p-3 rounded-xl bg-[#F4F8FB] border border-[#DCE6F0]">
+              <span class="text-slate-400 block mb-0.5">연차 (2026 기준)</span>
+              <span class="font-bold text-slate-800 text-sm" id="pm-tenure-detail">-</span>
+            </div>
+            <div class="p-3 rounded-xl bg-[#F4F8FB] border border-[#DCE6F0]">
+              <span class="text-slate-400 block mb-0.5">신학 / 직책 구분</span>
+              <span class="font-bold text-slate-800 text-sm" id="pm-category-detail">-</span>
+            </div>
+          </div>
+
+          <div id="pm-note-box" class="hidden p-3 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-950"></div>
+
+          <!-- Support Records List + Inline Add/Edit Form -->
+          <div class="space-y-3">
+            <div class="flex items-center justify-between">
+              <h4 class="text-xs sm:text-sm font-extrabold text-[#093668] flex items-center gap-1.5">
+                <i data-lucide="award" class="w-4 h-4 text-[#169EB6]"></i>
+                풀링비 지원기록 내역 (<span id="pm-record-count">0</span>건)
+              </h4>
+              <button type="button" id="pm-btn-toggle-record-form" onclick="openPersonInlineRecordForm()" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl text-xs font-bold sfc-btn-primary shadow-2xs transition cursor-pointer">
+                <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+                + 새 지원기록 추가
+              </button>
+            </div>
+
+            <!-- Inline Add / Edit Support Record Form -->
+            <form id="pm-inline-record-form" onsubmit="savePersonInlineRecord(event)" class="hidden p-4 rounded-2xl bg-[#F4F8FB] border-2 border-[#0E58A8]/40 space-y-3 text-xs">
+              <div class="flex items-center justify-between border-b border-[#DCE6F0] pb-2">
+                <span id="pm-rec-form-title" class="font-extrabold text-[#093668] text-sm">새 지원기록 추가</span>
+                <button type="button" onclick="closePersonInlineRecordForm()" class="text-slate-500 hover:text-slate-800 cursor-pointer">
+                  <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
+              </div>
+              <input type="hidden" id="pm-rec-id" />
+
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <div>
+                  <label class="block font-bold text-slate-700 mb-1">지원 항목 *</label>
+                  <select id="pm-rec-category" required class="w-full px-3 py-2 rounded-xl bg-white border border-slate-300 text-xs font-semibold focus:border-[#0E58A8] focus:outline-none">
+                    <!-- Populated dynamically -->
+                  </select>
+                </div>
+                <div>
+                  <label class="block font-bold text-slate-700 mb-1">지급 시기 / 회기 *</label>
+                  <input type="text" id="pm-rec-period" required placeholder="예: 2026.11 또는 75회기" class="w-full px-3 py-2 rounded-xl bg-white border border-slate-300 text-xs font-medium focus:border-[#0E58A8] focus:outline-none" />
+                </div>
+                <div>
+                  <label class="block font-bold text-slate-700 mb-1">지원 금액 (원, 선택)</label>
+                  <input type="number" id="pm-rec-amount" min="0" step="1000" placeholder="예: 500000" class="w-full px-3 py-2 rounded-xl bg-white border border-slate-300 text-xs font-mono focus:border-[#0E58A8] focus:outline-none" />
+                </div>
+              </div>
+
+              <div>
+                <label class="block font-bold text-slate-700 mb-1">상세 메모 / 비고 *</label>
+                <input type="text" id="pm-rec-note" required placeholder="예: 11월 안식년 지원비 지급 완료" class="w-full px-3 py-2 rounded-xl bg-white border border-slate-300 text-xs focus:border-[#0E58A8] focus:outline-none" />
+              </div>
+
+              <div class="flex justify-end gap-2 pt-1">
+                <button type="button" onclick="closePersonInlineRecordForm()" class="px-3.5 py-2 rounded-xl bg-white border border-slate-300 text-slate-700 font-semibold hover:bg-slate-50 cursor-pointer">
+                  취소
+                </button>
+                <button type="submit" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl sfc-btn-primary font-bold shadow-2xs cursor-pointer">
+                  <i data-lucide="save" class="w-3.5 h-3.5"></i>
+                  지원기록 저장
+                </button>
+              </div>
+            </form>
+
+            <!-- Support Records List -->
+            <div id="pm-support-list" class="space-y-2.5">
+              <!-- Dynamically Populated -->
+            </div>
+          </div>
+        </div>
+
+        <!-- EDIT STAFF PROFILE FORM CONTENT -->
+        <form id="pm-edit-form" class="hidden space-y-4" onsubmit="savePersonProfileEdit(event)">
+          <input type="hidden" id="edit-person-id" />
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 text-xs">
+            <div>
+              <label class="block font-bold text-slate-700 mb-1">간사 이름 *</label>
+              <input type="text" id="edit-name" required class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm font-semibold focus:border-[#0E58A8] focus:outline-none" />
+            </div>
+
+            <div>
+              <label class="block font-bold text-slate-700 mb-1">소속 지부 / 구분 *</label>
+              <select id="edit-branch" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm font-medium focus:border-[#0E58A8] focus:outline-none">
+                <!-- Populated dynamically -->
+              </select>
+            </div>
+
+            <div>
+              <label class="block font-bold text-slate-700 mb-1">연차 (숫자, 현황표 외는 비움)</label>
+              <input type="number" id="edit-tenure" min="0" max="60" placeholder="예: 12" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:border-[#0E58A8] focus:outline-none" />
+            </div>
+
+            <div>
+              <label class="block font-bold text-slate-700 mb-1">직책 / 상태 태그 (선택)</label>
+              <input type="text" id="edit-role" placeholder="예: 대표, 사무, 총무, 안식년, 육아휴직" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:border-[#0E58A8] focus:outline-none" />
+            </div>
+
+            <div>
+              <label class="block font-bold text-slate-700 mb-1">신학 / 비신학 / 해외 구분</label>
+              <select id="edit-track" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:border-[#0E58A8] focus:outline-none">
+                <option value="미지정">미지정</option>
+                <option value="신학">신학</option>
+                <option value="비신학">비신학</option>
+                <option value="해외">해외 파송</option>
+                <option value="현지">현지 간사</option>
+              </select>
+            </div>
+
+            <div>
+              <label class="block font-bold text-slate-700 mb-1">비고 / 메모 (원문 표기 등)</label>
+              <input type="text" id="edit-note" placeholder="예: 12월 명단 '아성복' 표기 동일인" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:border-[#0E58A8] focus:outline-none" />
+            </div>
+          </div>
+        </form>
+      </div>
+
+      <!-- Modal Footer -->
+      <div class="px-6 py-3.5 bg-[#F4F8FB] border-t border-[#DCE6F0] flex flex-wrap items-center justify-between gap-2 shrink-0">
+        <div id="pm-footer-left" class="flex items-center gap-2">
+          <button type="button" id="pm-btn-switch-edit" onclick="switchPersonModalToProfileEdit()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold bg-white border border-slate-300 hover:bg-slate-100 text-slate-800 transition cursor-pointer">
+            <i data-lucide="user-cog" class="w-3.5 h-3.5"></i>
+            기본 정보(지부·연차) 수정
+          </button>
+          <button type="button" id="pm-btn-delete" onclick="confirmDeletePerson()" class="hidden inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 transition cursor-pointer">
+            <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+            간사 삭제
+          </button>
+        </div>
+
+        <div id="pm-footer-right" class="flex items-center gap-2 ml-auto">
+          <button type="button" id="pm-btn-cancel-edit" onclick="cancelPersonProfileEdit()" class="hidden px-4 py-2 rounded-xl text-xs font-semibold bg-slate-200 hover:bg-slate-300 text-slate-700 transition cursor-pointer">
+            취소
+          </button>
+          <button type="submit" form="pm-edit-form" id="pm-btn-save" class="hidden inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold sfc-btn-primary shadow-xs transition cursor-pointer">
+            <i data-lucide="save" class="w-3.5 h-3.5"></i>
+            기본 정보 저장
+          </button>
+          <button type="button" id="pm-btn-close" onclick="hidePersonModal()" class="px-4 py-2 rounded-xl text-xs font-semibold bg-[#093668] text-white hover:bg-[#0E58A8] transition cursor-pointer">
+            닫기
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 2: QUICK ADD / EDIT SUPPORT RECORD MODAL (GLOBAL)               -->
+  <!-- ===================================================================== -->
+  <div id="quick-record-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/50 backdrop-blur-xs" onclick="if(event.target===this) hideQuickRecordModal()">
+    <div class="bg-white rounded-2xl max-w-xl w-full shadow-2xl border border-[#DCE6F0] overflow-hidden" onclick="event.stopPropagation()">
+      <div class="px-6 py-4 bg-[#093668] text-white flex items-center justify-between">
+        <div>
+          <h3 id="qr-modal-title" class="text-base sm:text-lg font-bold flex items-center gap-2">
+            <i data-lucide="plus-circle" class="w-5 h-5 text-cyan-300"></i>
+            풀링비 지원기록 추가 / 수정
+          </h3>
+          <p class="text-xs text-sky-200 mt-0.5">기존 간사를 선택하거나 새 이름을 입력해 지원기록을 즉시 저장합니다.</p>
+        </div>
+        <button onclick="hideQuickRecordModal()" class="p-1.5 rounded-lg text-slate-300 hover:text-white hover:bg-white/10 transition cursor-pointer">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <form onsubmit="submitQuickRecordForm(event)" class="p-6 space-y-4 text-xs">
+        <input type="hidden" id="qr-edit-person-id" />
+        <input type="hidden" id="qr-edit-record-id" />
+
+        <!-- Staff Selector or Multi-name input -->
+        <div id="qr-target-section" class="space-y-2.5 p-3.5 rounded-xl bg-[#F4F8FB] border border-[#DCE6F0]">
+          <div class="flex items-center justify-between">
+            <label class="font-bold text-slate-800">1. 대상 간사 선택 또는 직접 입력 *</label>
+            <div class="inline-flex rounded-lg bg-slate-200/80 p-0.5 text-[11px]">
+              <button type="button" id="qr-mode-select-btn" onclick="setQrTargetMode('select')" class="px-2.5 py-1 rounded-md bg-white text-[#093668] font-bold shadow-2xs cursor-pointer">기존 간사 선택</button>
+              <button type="button" id="qr-mode-batch-btn" onclick="setQrTargetMode('batch')" class="px-2.5 py-1 rounded-md text-slate-600 font-semibold cursor-pointer">이름 직접 입력 (일괄 등록)</button>
+            </div>
+          </div>
+
+          <div id="qr-select-wrapper">
+            <select id="qr-person-select" class="w-full px-3 py-2.5 rounded-xl bg-white border border-slate-300 text-sm font-semibold text-slate-800">
+              <!-- Populated dynamically -->
+            </select>
+          </div>
+
+          <div id="qr-batch-wrapper" class="hidden">
+            <input type="text" id="qr-names-text" placeholder="예: 배재준, 안성복, 김슬기 (쉼표로 구분해 여러 명 동시 등록 가능)" class="w-full px-3 py-2.5 rounded-xl bg-white border border-slate-300 text-sm" />
+            <p class="text-[11px] text-slate-500 mt-1">※ 기존 명단에 없는 이름은 '현황표 외' 수혜자로 자동 추가됩니다.</p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+          <div>
+            <label class="block font-bold text-slate-700 mb-1">2. 지원 항목 *</label>
+            <select id="qr-category" required class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm font-semibold">
+              <!-- Populated dynamically -->
+            </select>
+          </div>
+
+          <div>
+            <label class="block font-bold text-slate-700 mb-1">3. 지급 시기 / 회기 *</label>
+            <input type="text" id="qr-period" required placeholder="예: 2027.01 또는 2026.12" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+          <div>
+            <label class="block font-bold text-slate-700 mb-1">4. 지원 금액 (원, 선택)</label>
+            <input type="number" id="qr-amount" min="0" step="1000" placeholder="예: 1000000" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm font-mono" />
+          </div>
+          <div>
+            <label class="block font-bold text-slate-700 mb-1">5. 상세 메모 / 비고 *</label>
+            <input type="text" id="qr-note" required placeholder="예: 1월 안식년 지원비" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm" />
+          </div>
+        </div>
+
+        <div class="pt-3 border-t border-slate-200 flex justify-end gap-2">
+          <button type="button" onclick="hideQuickRecordModal()" class="px-4 py-2.5 rounded-xl font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer">취소</button>
+          <button type="submit" class="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl font-bold sfc-btn-primary shadow-xs cursor-pointer">
+            <i data-lucide="save" class="w-4 h-4"></i>
+            지원기록 저장
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 3: SHARE / GITHUB PAGES HTML EXPORT / JSON BACKUP MODAL         -->
+  <!-- ===================================================================== -->
+  <div id="share-export-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/50 backdrop-blur-xs" onclick="if(event.target===this) hideShareExportModal()">
+    <div class="bg-white rounded-2xl max-w-xl w-full shadow-2xl border border-[#DCE6F0] overflow-hidden" onclick="event.stopPropagation()">
+      <div class="px-6 py-4 bg-[#093668] text-white flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <i data-lucide="share-2" class="w-5 h-5 text-cyan-300"></i>
+          <h3 class="text-base sm:text-lg font-bold">공유용 HTML 파일 내보내기 &amp; 데이터 백업</h3>
+        </div>
+        <button onclick="hideShareExportModal()" class="p-1.5 rounded-lg text-slate-300 hover:text-white hover:bg-white/10 transition cursor-pointer">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <div class="p-6 space-y-4 text-xs sm:text-sm max-h-[80vh] overflow-y-auto">
+        <!-- 1. Export Self-Contained HTML for GitHub Pages -->
+        <div class="p-4 rounded-xl bg-amber-50/80 border border-amber-300 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <span class="font-bold text-amber-950 flex items-center gap-1.5">
+              <i data-lucide="file-code-2" class="w-4 h-4 text-amber-700"></i>
+              1. 변경사항이 반영된 HTML 파일 다운로드 (GitHub Pages 배포용)
+            </span>
+          </div>
+          <p class="text-xs text-amber-900/90 leading-relaxed">
+            현재 화면에서 추가·수정한 모든 간사 현황과 풀링비 지원기록이 내장된 완성형 <code>index.html</code> 파일을 다운로드합니다. 이 파일을 GitHub 저장소에 업로드하면 링크가 있는 모든 사람에게 수정된 최신 내역이 그대로 보입니다.
+          </p>
+          <button onclick="exportBakedHtmlFile()" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold shadow-2xs transition cursor-pointer">
+            <i data-lucide="download" class="w-4 h-4"></i>
+            최신 데이터 포함 index.html 다운로드
+          </button>
+        </div>
+
+        <!-- 2. Current URL Copy -->
+        <div class="p-4 rounded-xl bg-[#F4F8FB] border border-[#DCE6F0] space-y-2">
+          <span class="font-bold text-[#093668] flex items-center gap-1.5">
+            <i data-lucide="link" class="w-4 h-4 text-[#0E58A8]"></i>
+            2. 현재 페이지 주소(URL) 복사
+          </span>
+          <div class="flex items-center gap-2">
+            <input type="text" id="share-url-input" readonly class="flex-1 px-3 py-2 rounded-xl bg-white border border-slate-300 text-xs text-slate-600 font-mono select-all" />
+            <button onclick="copyShareUrl()" class="px-3.5 py-2 rounded-xl sfc-btn-primary text-xs font-bold shrink-0 transition cursor-pointer">
+              링크 복사
+            </button>
+          </div>
+        </div>
+
+        <!-- 3. JSON Backup & Restore -->
+        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-3">
+          <div class="font-bold text-slate-800">3. JSON 데이터 백업 및 복원</div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button onclick="exportDataJson()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#093668] text-white text-xs font-bold hover:bg-[#0E58A8] cursor-pointer">
+              <i data-lucide="download" class="w-3.5 h-3.5"></i>
+              JSON 백업 다운로드
+            </button>
+            <label class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white border border-slate-300 text-slate-700 text-xs font-bold hover:bg-slate-100 cursor-pointer">
+              <i data-lucide="upload" class="w-3.5 h-3.5"></i>
+              JSON 백업 불러오기
+              <input type="file" accept=".json" onchange="importDataJson(event)" class="hidden" />
+            </label>
+          </div>
+        </div>
+
+        <!-- 4. Optional Password Lock & Reset -->
+        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-3">
+          <div class="flex items-center justify-between">
+            <div>
+              <div class="font-bold text-slate-800 text-xs">편집 잠금 비밀번호 사용 (선택사항)</div>
+              <div class="text-[11px] text-slate-500">기본값은 자유 편집이며, 필요 시 비밀번호 잠금을 켤 수 있습니다.</div>
+            </div>
+            <label class="relative inline-flex items-center cursor-pointer">
+              <input type="checkbox" id="setting-require-pw" onchange="updateAccessSettings()" class="sr-only peer" />
+              <div class="w-10 h-5 bg-slate-300 rounded-full peer peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-[#0E58A8]"></div>
+            </label>
+          </div>
+          <div id="pw-config-box" class="hidden flex items-center gap-2 pt-1">
+            <input type="text" id="new-pw-input" placeholder="새 비밀번호 (기본: sfc2026)" class="flex-1 px-3 py-1.5 rounded-lg bg-white border border-slate-300 text-xs" />
+            <button onclick="changeEditPassword()" class="px-3 py-1.5 rounded-lg bg-slate-700 text-white text-xs font-bold cursor-pointer">변경</button>
+          </div>
+
+          <div class="pt-2 border-t border-slate-200 flex items-center justify-between">
+            <span class="text-xs text-rose-700 font-semibold">초기 원본 데이터(2026.10.07 + 75회기 + 11·12월)로 복구</span>
+            <button onclick="document.getElementById('reset-confirm-box').classList.remove('hidden')" class="px-3 py-1.5 rounded-lg bg-rose-50 border border-rose-200 text-rose-700 text-xs font-bold hover:bg-rose-100 cursor-pointer">
+              초기화
+            </button>
+          </div>
+          <div id="reset-confirm-box" class="hidden p-2.5 rounded-lg bg-rose-100 flex items-center justify-between text-xs">
+            <span class="font-bold text-rose-900">모든 수정사항을 지우고 초기화할까요?</span>
+            <div class="flex gap-1.5">
+              <button onclick="executeResetToSeed()" class="px-2.5 py-1 rounded bg-rose-600 text-white font-bold cursor-pointer">예, 초기화</button>
+              <button onclick="document.getElementById('reset-confirm-box').classList.add('hidden')" class="px-2.5 py-1 rounded bg-white text-slate-700 font-semibold cursor-pointer">취소</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="px-6 py-3.5 bg-[#F4F8FB] border-t border-[#DCE6F0] flex justify-end">
+        <button onclick="hideShareExportModal()" class="px-4 py-2 rounded-xl text-xs font-semibold bg-[#093668] text-white hover:bg-[#0E58A8] cursor-pointer">
+          닫기
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 4: PASSWORD PROMPT MODAL (OPTIONAL LOCK)                        -->
+  <!-- ===================================================================== -->
+  <div id="pw-prompt-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/50 backdrop-blur-xs" onclick="if(event.target===this) hidePwPromptModal()">
+    <div class="bg-white rounded-2xl max-w-sm w-full shadow-2xl border border-[#DCE6F0] overflow-hidden" onclick="event.stopPropagation()">
+      <div class="px-5 py-4 bg-[#093668] text-white flex items-center justify-between">
+        <h3 class="text-sm font-bold flex items-center gap-1.5">
+          <i data-lucide="lock" class="w-4 h-4 text-amber-400"></i>
+          편집 모드 잠금 해제
+        </h3>
+        <button onclick="hidePwPromptModal()" class="text-slate-300 hover:text-white cursor-pointer">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <form onsubmit="verifyEditPassword(event)" class="p-5 space-y-3 text-xs">
+        <p class="text-slate-600">편집 비밀번호를 입력하세요. <span class="text-slate-400">(초기 기본값: sfc2026)</span></p>
+        <input type="password" id="pw-prompt-input" required placeholder="비밀번호 입력" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:border-[#0E58A8] focus:outline-none" />
+        <p id="pw-prompt-error" class="hidden text-rose-600 font-semibold">비밀번호가 일치하지 않습니다.</p>
+        <div class="pt-2 flex justify-end gap-2">
+          <button type="button" onclick="hidePwPromptModal()" class="px-3.5 py-2 rounded-xl bg-slate-100 text-slate-700 font-semibold cursor-pointer">취소</button>
+          <button type="submit" class="px-4 py-2 rounded-xl sfc-btn-primary font-bold cursor-pointer">잠금 해제</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 5: 75회기 결산 요약 모달                                         -->
+  <!-- ===================================================================== -->
+  <div id="settlement-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/50 backdrop-blur-xs" onclick="if(event.target===this) hideSettlementModal()">
+    <div class="bg-white rounded-2xl max-w-3xl w-full shadow-2xl border border-[#DCE6F0] overflow-hidden" onclick="event.stopPropagation()">
+      <div class="px-6 py-4 bg-[#093668] text-white flex items-center justify-between">
+        <div>
+          <h3 class="text-base sm:text-lg font-bold">75회기 (2025.09~2026.08) 간사풀링비 &amp; 학자금 결산 내역</h3>
+          <p class="text-xs text-sky-200">2026 가을간사수련회 결산 보고 기준 + 11·12월 안식년 추가 반영</p>
+        </div>
+        <button onclick="hideSettlementModal()" class="p-1.5 rounded-lg text-slate-300 hover:text-white hover:bg-white/10 transition cursor-pointer">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <div class="p-6 max-h-[75vh] overflow-y-auto space-y-5 text-xs sm:text-sm">
+        <div>
+          <h4 class="font-bold text-[#093668] mb-2 flex items-center gap-1.5">
+            <span class="w-2 h-2 rounded-full bg-[#0E58A8]"></span>
+            1. 간사풀링비 지출 항목별 결산 및 수혜자 명단
+          </h4>
+          <div class="overflow-x-auto border border-[#DCE6F0] rounded-xl">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="bg-[#F4F8FB] text-slate-700 text-xs">
+                  <th class="py-2.5 px-3 border-b border-[#DCE6F0]">항목</th>
+                  <th class="py-2.5 px-3 border-b border-[#DCE6F0] text-right">75회기 지출액</th>
+                  <th class="py-2.5 px-3 border-b border-[#DCE6F0]">수혜 간사 명단</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-[#DCE6F0] text-xs">
+                <tr>
+                  <td class="py-2.5 px-3 font-semibold text-blue-800">고교학자금</td>
+                  <td class="py-2.5 px-3 text-right font-mono">3,800,000원</td>
+                  <td class="py-2.5 px-3">강자옥, 공경민, 김두한, 김명일, 문효성, 박덕혜, 이현준 (7명)</td>
+                </tr>
+                <tr>
+                  <td class="py-2.5 px-3 font-semibold text-purple-800">신학연수 (M.div)</td>
+                  <td class="py-2.5 px-3 text-right font-mono">2,800,000원</td>
+                  <td class="py-2.5 px-3">김다훈, 송부석, 여우람, 주의찬 (4명)</td>
+                </tr>
+                <tr>
+                  <td class="py-2.5 px-3 font-semibold text-violet-800">일반연수 (대학원)</td>
+                  <td class="py-2.5 px-3 text-right font-mono">600,000원</td>
+                  <td class="py-2.5 px-3">김해미, 이수정 (2명)</td>
+                </tr>
+                <tr>
+                  <td class="py-2.5 px-3 font-semibold text-emerald-800">신입간사훈련</td>
+                  <td class="py-2.5 px-3 text-right font-mono">800,000원</td>
+                  <td class="py-2.5 px-3">김민서, 안예희, 유찬양, 정지환 (4명)</td>
+                </tr>
+                <tr>
+                  <td class="py-2.5 px-3 font-semibold text-slate-700">컨설팅지원</td>
+                  <td class="py-2.5 px-3 text-right font-mono">200,000원</td>
+                  <td class="py-2.5 px-3 text-slate-500">기금 지출 항목 (지원기록 대장에서 추가 등록 가능)</td>
+                </tr>
+                <tr class="bg-amber-50/60">
+                  <td class="py-2.5 px-3 font-bold text-amber-900">안식년 지원</td>
+                  <td class="py-2.5 px-3 text-right font-mono">6,500,000원<br><span class="text-[10px] text-amber-700">(+11·12월 추가)</span></td>
+                  <td class="py-2.5 px-3">
+                    <strong>75회기:</strong> 김규태, 김슬기, 김추현, 박현혁, 배재준, 안성복, 최달호, 허태영 (8명)<br>
+                    <strong class="text-amber-800">11·12월 추가:</strong> 배재준, 안성복, 김슬기 (각 11월·12월 지원비)
+                  </td>
+                </tr>
+                <tr>
+                  <td class="py-2.5 px-3 font-semibold text-pink-800">육아휴직</td>
+                  <td class="py-2.5 px-3 text-right font-mono">2,300,000원</td>
+                  <td class="py-2.5 px-3">김혜선, 박소현, 박하은, 유수민 (4명)</td>
+                </tr>
+                <tr>
+                  <td class="py-2.5 px-3 font-semibold text-slate-700">조의금</td>
+                  <td class="py-2.5 px-3 text-right font-mono">500,000원</td>
+                  <td class="py-2.5 px-3 text-slate-500">기금 지출 항목 (지원기록 대장에서 추가 등록 가능)</td>
+                </tr>
+                <tr>
+                  <td class="py-2.5 px-3 font-semibold text-rose-800">수술비</td>
+                  <td class="py-2.5 px-3 text-right font-mono">5,431,756원</td>
+                  <td class="py-2.5 px-3">조유진, 최달호 (2명)</td>
+                </tr>
+                <tr>
+                  <td class="py-2.5 px-3 font-semibold text-teal-800">건강검진</td>
+                  <td class="py-2.5 px-3 text-right font-mono">500,000원</td>
+                  <td class="py-2.5 px-3">
+                    <strong>75회기:</strong> 김혜선, 손지혜, 심동현, 안용준, 오은태 (5명)<br>
+                    <span class="text-slate-500">※ 2023.10~2026.02 누적 수혜자 총 32명 별도 반영</span>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div>
+          <h4 class="font-bold text-[#093668] mb-2 flex items-center gap-1.5">
+            <span class="w-2 h-2 rounded-full bg-[#169EB6]"></span>
+            2. 자녀 대학학자금 기금 결산 (별도 기금)
+          </h4>
+          <div class="p-3.5 rounded-xl bg-[#0E58A8]/5 border border-[#0E58A8]/20 text-xs space-y-1">
+            <p><strong>총수입:</strong> 20,477,050원 (전회기이월 9,787,050원 + 간사풀링비 9,690,000원 + 교회후원금 1,000,000원)</p>
+            <p><strong>총지출:</strong> 10,002,500원 (자녀 대학학자금 10,000,000원 + 수수료 등 2,500원) / <strong>현잔액:</strong> 10,474,550원</p>
+            <p><strong>수혜 간사:</strong> 강자옥, 김성대, 배재준(2자녀), 이현준, 임우진 (총 5가정 6구좌)</p>
+          </div>
+        </div>
+      </div>
+      <div class="px-6 py-3.5 bg-[#F4F8FB] border-t border-[#DCE6F0] flex justify-end">
+        <button onclick="hideSettlementModal()" class="px-4 py-2 rounded-xl text-xs font-semibold bg-[#093668] text-white hover:bg-[#0E58A8] transition cursor-pointer">
+          확인
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- EMBEDDED DATA SNAPSHOT (AUTO-UPDATED WHEN EXPORTING HTML)             -->
+  <!-- ===================================================================== -->
+  <script id="sfc-embedded-state" type="application/json">null</script>
+
+  <!-- ===================================================================== -->
+  <!-- APPLICATION & MULTI-LAYER PERSISTENCE LOGIC                           -->
+  <!-- ===================================================================== -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import { getFirestore, doc, getDoc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    const STORAGE_KEY = 'sfc_staff_pooling_state_v3_ci';
+
+    /**
+     * 1. STRUCTURED SUPPORT CATEGORIES
+     */
+    const SUPPORT_CATEGORIES = [
+      '안식년',
+      '고교학자금',
+      '자녀대학학자금',
+      '신학연수',
+      '일반연수',
+      '신입간사훈련',
+      '육아휴직',
+      '수술비',
+      '건강검진',
+      '조의금',
+      '컨설팅지원',
+      '기타'
+    ];
+
+    const CATEGORY_META = {
+      '안식년': {
+        badgeClass: 'bg-orange-50 text-orange-800 border-orange-200 font-medium',
+        highlightBadgeClass: 'bg-amber-100 text-amber-950 border-amber-400 font-bold badge-new-highlight',
+        cardHeaderClass: 'bg-amber-50/80 border-amber-200 text-amber-950',
+        amountInfo: '75회기 6,500,000원 + 11·12월 추가',
+        description: '안식년 지원비 수혜 내역 (75회기 8명 + 2026년 11·12월 배재준·안성복·김슬기 추가)'
+      },
+      '고교학자금': {
+        badgeClass: 'bg-blue-50 text-blue-800 border-blue-200 font-medium',
+        cardHeaderClass: 'bg-blue-50/70 border-blue-200 text-blue-950',
+        amountInfo: '75회기 지출: 3,800,000원',
+        description: '고등학생 자녀 학자금 지원'
+      },
+      '자녀대학학자금': {
+        badgeClass: 'bg-indigo-50 text-indigo-800 border-indigo-200 font-medium',
+        cardHeaderClass: 'bg-indigo-50/70 border-indigo-200 text-indigo-950',
+        amountInfo: '75회기 지출: 10,000,000원 (별도기금)',
+        description: '자녀 대학학자금 기금 지원'
+      },
+      '신학연수': {
+        badgeClass: 'bg-purple-50 text-purple-800 border-purple-200 font-medium',
+        cardHeaderClass: 'bg-purple-50/70 border-purple-200 text-purple-950',
+        amountInfo: '75회기 지출: 2,800,000원',
+        description: '신학대학원(M.div) 연수 지원'
+      },
+      '일반연수': {
+        badgeClass: 'bg-violet-50 text-violet-800 border-violet-200 font-medium',
+        cardHeaderClass: 'bg-violet-50/70 border-violet-200 text-violet-950',
+        amountInfo: '75회기 지출: 600,000원',
+        description: '각종 대학원 일반연수 지원'
+      },
+      '신입간사훈련': {
+        badgeClass: 'bg-emerald-50 text-emerald-800 border-emerald-200 font-medium',
+        cardHeaderClass: 'bg-emerald-50/70 border-emerald-200 text-emerald-950',
+        amountInfo: '75회기 지출: 800,000원',
+        description: '1년차 신입간사훈련 지원'
+      },
+      '육아휴직': {
+        badgeClass: 'bg-pink-50 text-pink-800 border-pink-200 font-medium',
+        cardHeaderClass: 'bg-pink-50/70 border-pink-200 text-pink-950',
+        amountInfo: '75회기 지출: 2,300,000원',
+        description: '육아휴직 간사 지원비'
+      },
+      '수술비': {
+        badgeClass: 'bg-rose-50 text-rose-800 border-rose-200 font-medium',
+        cardHeaderClass: 'bg-rose-50/70 border-rose-200 text-rose-950',
+        amountInfo: '75회기 지출: 5,431,756원',
+        description: '질병 및 수술 의료비 지원'
+      },
+      '건강검진': {
+        badgeClass: 'bg-teal-50 text-teal-800 border-teal-200 font-medium',
+        cardHeaderClass: 'bg-teal-50/70 border-teal-200 text-teal-950',
+        amountInfo: '75회기 500,000원 (5명) + 23.10~26.02 누적 32명',
+        description: '간사 건강검진 지원 내역 (75회기 및 누적 명단 통합)'
+      },
+      '조의금': {
+        badgeClass: 'bg-slate-100 text-slate-700 border-slate-300 font-medium',
+        cardHeaderClass: 'bg-slate-100 border-slate-200 text-slate-800',
+        amountInfo: '75회기 지출: 500,000원',
+        description: '간사 경조사 및 조의금 지원'
+      },
+      '컨설팅지원': {
+        badgeClass: 'bg-cyan-50 text-cyan-800 border-cyan-200 font-medium',
+        cardHeaderClass: 'bg-cyan-50/70 border-cyan-200 text-cyan-950',
+        amountInfo: '75회기 지출: 200,000원',
+        description: '사역 및 개인 컨설팅 지원'
+      },
+      '기타': {
+        badgeClass: 'bg-gray-100 text-gray-800 border-gray-300 font-medium',
+        cardHeaderClass: 'bg-gray-100 border-gray-200 text-gray-800',
+        amountInfo: '기타 풀링비 지원 항목',
+        description: '기타 풀링비 지원 기록'
+      }
+    };
+
+    /**
+     * 2. BRANCH DEFINITIONS
+     */
+    const BRANCH_DEFS = [
+      { id: 'hq', name: '본부', region: 'hq', regionLabel: '본부·사역부서', officialTotal: 4 },
+      { id: 'dept_church_youth', name: '교회·청소년', region: 'hq', regionLabel: '본부·사역부서', officialTotal: 2, totalNote: '대학·청년사역부 통합 계 5명' },
+      { id: 'dept_univ', name: '대학·청년 사역부', region: 'hq', regionLabel: '본부·사역부서', officialTotal: 0, totalNote: '교회청소년·선교·훈련 통합' },
+      { id: 'dept_mission', name: '선교', region: 'hq', regionLabel: '본부·사역부서', officialTotal: 2, totalNote: '대학·청년사역부 통합 계 5명' },
+      { id: 'dept_training', name: '훈련', region: 'hq', regionLabel: '본부·사역부서', officialTotal: 1, totalNote: '대학·청년사역부 통합 계 5명' },
+      { id: 'dept_publishing', name: '출판부', region: 'hq', regionLabel: '본부·사역부서', officialTotal: 3 },
+      { id: 'dept_membercare', name: '멤버케어', region: 'hq', regionLabel: '본부·사역부서', officialTotal: 1 },
+      { id: 'dept_institute', name: '영역운동연구소', region: 'hq', regionLabel: '본부·사역부서', officialTotal: 1 },
+
+      { id: 'seoul_south', name: '서울남부', region: 'capital', regionLabel: '수도권', officialTotal: 4 },
+      { id: 'seoul_west', name: '서울서부', region: 'capital', regionLabel: '수도권', officialTotal: 6 },
+      { id: 'seoul_central', name: '서울중부', region: 'capital', regionLabel: '수도권', officialTotal: 5 },
+      { id: 'gyeonggi_west_north_incheon', name: '경기서부·북부·인천', region: 'capital', regionLabel: '수도권', officialTotal: 1 },
+      { id: 'gyeonggi_east_central', name: '경기동부·중부', region: 'capital', regionLabel: '수도권', officialTotal: 6 },
+
+      { id: 'chungcheong_east', name: '충청동부', region: 'chungcheong_jeolla', regionLabel: '충청·전라', officialTotal: 5 },
+      { id: 'chungcheong_west', name: '충청서부', region: 'chungcheong_jeolla', regionLabel: '충청·전라', officialTotal: 4 },
+      { id: 'jeolla', name: '전라', region: 'chungcheong_jeolla', regionLabel: '충청·전라', officialTotal: 5 },
+      { id: 'jeonnam_east', name: '전남동부', region: 'chungcheong_jeolla', regionLabel: '충청·전라', officialTotal: 3 },
+      { id: 'jeonbuk', name: '전북', region: 'chungcheong_jeolla', regionLabel: '충청·전라', officialTotal: 0 },
+
+      { id: 'daegu_east', name: '대구동부', region: 'daegu_gyeongbuk', regionLabel: '대구·경북', officialTotal: 3 },
+      { id: 'daegu_west', name: '대구서부', region: 'daegu_gyeongbuk', regionLabel: '대구·경북', officialTotal: 3 },
+      { id: 'gyeongbuk_central', name: '경북중부', region: 'daegu_gyeongbuk', regionLabel: '대구·경북', officialTotal: 2 },
+      { id: 'gyeongbuk_west', name: '경북서부', region: 'daegu_gyeongbuk', regionLabel: '대구·경북', officialTotal: 2 },
+      { id: 'gyeongbuk_east', name: '경북동부', region: 'daegu_gyeongbuk', regionLabel: '대구·경북', officialTotal: 3 },
+
+      { id: 'ulsan', name: '울산', region: 'busan_ulsan_gyeongnam', regionLabel: '부·울·경·제주', officialTotal: 1 },
+      { id: 'ulsan_south', name: '울산남부', region: 'busan_ulsan_gyeongnam', regionLabel: '부·울·경·제주', officialTotal: 2 },
+      { id: 'gyeongnam_jinju', name: '경남진주', region: 'busan_ulsan_gyeongnam', regionLabel: '부·울·경·제주', officialTotal: 3 },
+      { id: 'gyeongnam_west', name: '경남서부', region: 'busan_ulsan_gyeongnam', regionLabel: '부·울·경·제주', officialTotal: 1 },
+      { id: 'gyeongnam_changwon', name: '경남창원', region: 'busan_ulsan_gyeongnam', regionLabel: '부·울·경·제주', officialTotal: 5 },
+      { id: 'gyeongnam_masan', name: '경남마산', region: 'busan_ulsan_gyeongnam', regionLabel: '부·울·경·제주', officialTotal: 5 },
+      { id: 'gyeongnam_gimhae', name: '경남김해', region: 'busan_ulsan_gyeongnam', regionLabel: '부·울·경·제주', officialTotal: 1 },
+      { id: 'busan', name: '부산', region: 'busan_ulsan_gyeongnam', regionLabel: '부·울·경·제주', officialTotal: 2 },
+      { id: 'busan_east', name: '부산동부', region: 'busan_ulsan_gyeongnam', regionLabel: '부·울·경·제주', officialTotal: 2 },
+      { id: 'busan_west', name: '부산서부', region: 'busan_ulsan_gyeongnam', regionLabel: '부·울·경·제주', officialTotal: 2 },
+      { id: 'busan_south', name: '부산남부', region: 'busan_ulsan_gyeongnam', regionLabel: '부·울·경·제주', officialTotal: 1 },
+      { id: 'busan_central', name: '부산중부', region: 'busan_ulsan_gyeongnam', regionLabel: '부·울·경·제주', officialTotal: 1 },
+      { id: 'jeju', name: '제주', region: 'busan_ulsan_gyeongnam', regionLabel: '부·울·경·제주', officialTotal: 1 },
+
+      { id: 'manila', name: '마닐라', region: 'overseas', regionLabel: '해외지부', officialTotal: 2 },
+      { id: 'iloilo', name: '일로일로', region: 'overseas', regionLabel: '해외지부', officialTotal: 1 },
+      { id: 'yanbian', name: '연변', region: 'overseas', regionLabel: '해외지부', officialTotal: 2 },
+      { id: 'beijing', name: '북경', region: 'overseas', regionLabel: '해외지부', officialTotal: 0 },
+      { id: 'shanghai', name: '상해', region: 'overseas', regionLabel: '해외지부', officialTotal: 1 },
+      { id: 'bangkok', name: '방콕', region: 'overseas', regionLabel: '해외지부', officialTotal: 0 },
+      { id: 'japan', name: '일본', region: 'overseas', regionLabel: '해외지부', officialTotal: 1 },
+      { id: 'mongolia', name: '몽골', region: 'overseas', regionLabel: '해외지부 (현지)', officialTotal: 2 },
+      { id: 'bulgaria', name: '불가리아', region: 'overseas', regionLabel: '해외지부', officialTotal: 1 },
+      { id: 'uzbekistan', name: '우즈베키스탄', region: 'overseas', regionLabel: '해외지부', officialTotal: 1 },
+
+      { id: 'out_of_roster', name: '현황표 외 (안식·휴직·기타)', region: 'out_of_roster', regionLabel: '현황표 외', officialTotal: 0 }
+    ];
+
+    /**
+     * 3. INITIAL SEED DATA GENERATOR (EXACT MAPPING PER USER SPECIFICATION)
+     */
+    function buildInitialSeedState() {
+      let recSeq = 1;
+      const mkRec = (category, period, amount, note) => ({
+        id: `rec_${recSeq++}`,
+        category,
+        period,
+        amount: amount || null,
+        note,
+        updatedAt: '2026-12-07'
+      });
+
+      const initialRecordsMap = {
+        '배재준': [
+          mkRec('안식년', '2026.11', null, '11월 안식년 지원비'),
+          mkRec('안식년', '2026.12', null, '12월 안식년 지원비'),
+          mkRec('안식년', '75회기', null, '75회기 안식년 지원'),
+          mkRec('자녀대학학자금', '75회기', null, '자녀 대학학자금 (2회/2자녀)'),
+          mkRec('건강검진', '23.10~26.02', null, '건강검진 누적 명단 (2023.10~2026.02)')
+        ],
+        '안성복': [
+          mkRec('안식년', '2026.11', null, '11월 안식년 지원비'),
+          mkRec('안식년', '2026.12', null, '12월 안식년 지원비 (원본 표기: 아성복)'),
+          mkRec('안식년', '75회기', null, '75회기 안식년 지원')
+        ],
+        '김슬기': [
+          mkRec('안식년', '2026.11', null, '11월 안식년 지원비'),
+          mkRec('안식년', '2026.12', null, '12월 안식년 지원비'),
+          mkRec('안식년', '75회기', null, '75회기 안식년 지원'),
+          mkRec('건강검진', '23.10~26.02', null, '건강검진 누적 명단 (2023.10~2026.02)')
+        ],
+        '강자옥': [
+          mkRec('고교학자금', '75회기', null, '75회기 고교학자금 지원'),
+          mkRec('자녀대학학자금', '75회기', null, '75회기 자녀 대학학자금 지원'),
+          mkRec('건강검진', '23.10~26.02', null, '건강검진 누적 명단 (2023.10~2026.02)')
+        ],
+        '공경민': [mkRec('고교학자금', '75회기', null, '75회기 고교학자금 지원')],
+        '김두한': [mkRec('고교학자금', '75회기', null, '75회기 고교학자금 지원')],
+        '김명일': [mkRec('고교학자금', '75회기', null, '75회기 고교학자금 지원')],
+        '문효성': [mkRec('고교학자금', '75회기', null, '75회기 고교학자금 지원')],
+        '박덕혜': [mkRec('고교학자금', '75회기', null, '75회기 고교학자금 지원')],
+        '이현준': [
+          mkRec('고교학자금', '75회기', null, '75회기 고교학자금 지원'),
+          mkRec('자녀대학학자금', '75회기', null, '75회기 자녀 대학학자금 지원')
+        ],
+        '김성대': [mkRec('자녀대학학자금', '75회기', null, '75회기 자녀 대학학자금 지원')],
+        '임우진': [
+          mkRec('자녀대학학자금', '75회기', null, '75회기 자녀 대학학자금 지원'),
+          mkRec('건강검진', '23.10~26.02', null, '건강검진 누적 명단 (2023.10~2026.02)')
+        ],
+        '김다훈': [
+          mkRec('신학연수', '75회기', null, '75회기 신학연수(M.div) 지원'),
+          mkRec('건강검진', '23.10~26.02', null, '건강검진 누적 명단 (2023.10~2026.02)')
+        ],
+        '송부석': [mkRec('신학연수', '75회기', null, '75회기 신학연수(M.div) 지원')],
+        '여우람': [mkRec('신학연수', '75회기', null, '75회기 신학연수(M.div) 지원')],
+        '주의찬': [mkRec('신학연수', '75회기', null, '75회기 신학연수(M.div) 지원')],
+        '김해미': [mkRec('일반연수', '75회기', null, '75회기 일반연수(각종 대학원) 지원')],
+        '이수정': [mkRec('일반연수', '75회기', null, '75회기 일반연수(각종 대학원) 지원')],
+        '김민서': [mkRec('신입간사훈련', '75회기', null, '75회기 신입간사훈련 지원')],
+        '안예희': [mkRec('신입간사훈련', '75회기', null, '75회기 신입간사훈련 지원')],
+        '유찬양': [mkRec('신입간사훈련', '75회기', null, '75회기 신입간사훈련 지원')],
+        '정지환': [mkRec('신입간사훈련', '75회기', null, '75회기 신입간사훈련 지원')],
+        '김규태': [mkRec('안식년', '75회기', null, '75회기 안식년 지원')],
+        '김추현': [
+          mkRec('안식년', '75회기', null, '75회기 안식년 지원'),
+          mkRec('건강검진', '23.10~26.02', null, '건강검진 누적 명단 (2023.10~2026.02)')
+        ],
+        '박현혁': [mkRec('안식년', '75회기', null, '75회기 안식년 지원')],
+        '최달호': [
+          mkRec('안식년', '75회기', null, '75회기 안식년 지원'),
+          mkRec('수술비', '75회기', null, '75회기 수술비 지원'),
+          mkRec('건강검진', '23.10~26.02', null, '건강검진 누적 명단 (2023.10~2026.02)')
+        ],
+        '허태영': [mkRec('안식년', '75회기', null, '75회기 안식년 지원')],
+        '김혜선': [
+          mkRec('육아휴직', '75회기', null, '75회기 육아휴직 지원'),
+          mkRec('건강검진', '75회기', 100000, '75회기 건강검진 지원'),
+          mkRec('건강검진', '23.10~26.02', null, '건강검진 누적 명단 (2023.10~2026.02)')
+        ],
+        '박소현': [mkRec('육아휴직', '75회기', null, '75회기 육아휴직 지원')],
+        '박하은': [mkRec('육아휴직', '75회기', null, '75회기 육아휴직 지원')],
+        '유수민': [mkRec('육아휴직', '75회기', null, '75회기 육아휴직 지원')],
+        '조유진': [mkRec('수술비', '75회기', null, '75회기 수술비 지원')],
+        '손지혜': [
+          mkRec('건강검진', '75회기', 100000, '75회기 건강검진 지원'),
+          mkRec('건강검진', '23.10~26.02', null, '건강검진 누적 명단 (2023.10~2026.02)')
+        ],
+        '심동현': [
+          mkRec('건강검진', '75회기', 100000, '75회기 건강검진 지원'),
+          mkRec('건강검진', '23.10~26.02', null, '건강검진 누적 명단 (2023.10~2026.02)')
+        ],
+        '안용준': [
+          mkRec('건강검진', '75회기', 100000, '75회기 건강검진 지원'),
+          mkRec('건강검진', '23.10~26.02', null, '건강검진 누적 명단 (2023.10~2026.02)')
+        ],
+        '오은태': [
+          mkRec('건강검진', '75회기', 100000, '75회기 건강검진 지원'),
+          mkRec('건강검진', '23.10~26.02', null, '건강검진 누적 명단 (2023.10~2026.02)')
+        ],
+        '강예림': [mkRec('건강검진', '23.10~26.02', null, '건강검진 누적 명단 (2023.10~2026.02)')],
+        '강지웅': [mkRec('건강검진', '23.10~26.02', null, '건강검진 누적 명단 (2023.10~2026.02)')],
+        '김규형': [mkRec('건강검진', '23.10~26.02', null, '건강검진 누적 명단 (2023.10~2026.02)')],
+        '김대호': [mkRec('건강검진', '23.10~26.02', null, '건강검진 누적 명단 (2023.10~2026.02)')],
+        '노태수': [mkRec('건강검진', '23.10~26.02', null, '건강검진 누적 명단 (2023.10~2026.02)')],
+        '박신영': [mkRec('건강검진', '23.10~26.02', null, '건강검진 누적 명단 (2023.10~2026.02)')],
+        '소율마': [mkRec('건강검진', '23.10~26.02', null, '건강검진 누적 명단 (2023.10~2026.02, 명단 "소욜마" 표기)')],
+        '신민수': [mkRec('건강검진', '23.10~26.02', null, '건강검진 누적 명단 (2023.10~2026.02)')],
+        '안철영': [mkRec('건강검진', '23.10~26.02', null, '건강검진 누적 명단 (2023.10~2026.02)')],
+        '류선영': [mkRec('건강검진', '23.10~26.02', null, '건강검진 누적 명단 (2023.10~2026.02, 명단 "유선영" 표기)')],
+        '유영옥': [mkRec('건강검진', '23.10~26.02', null, '건강검진 누적 명단 (2023.10~2026.02)')],
+        '유하경': [mkRec('건강검진', '23.10~26.02', null, '건강검진 누적 명단 (2023.10~2026.02)')],
+        '이보연': [mkRec('건강검진', '23.10~26.02', null, '건강검진 누적 명단 (2023.10~2026.02)')],
+        '이비오': [mkRec('건강검진', '23.10~26.02', null, '건강검진 누적 명단 (2023.10~2026.02)')],
+        '이성은': [mkRec('건강검진', '23.10~26.02', null, '건강검진 누적 명단 (2023.10~2026.02)')],
+        '이유리': [mkRec('건강검진', '23.10~26.02', null, '건강검진 누적 명단 (2023.10~2026.02)')],
+        '최성욱': [mkRec('건강검진', '23.10~26.02', null, '건강검진 누적 명단 (2023.10~2026.02)')],
+        '최희원': [mkRec('건강검진', '23.10~26.02', null, '건강검진 누적 명단 (2023.10~2026.02)')],
+        '황대준': [mkRec('건강검진', '23.10~26.02', null, '건강검진 누적 명단 (2023.10~2026.02)')],
+        '황상호': [mkRec('건강검진', '23.10~26.02', null, '건강검진 누적 명단 (2023.10~2026.02)')]
+      };
+
+      // Exact 104-person Roster per Branch Mapping
+      const rawRoster = [
+        // 본부(4)
+        { branchId: 'hq', name: '공경민', tenure: 18, role: '대표', track: '신학' },
+        { branchId: 'hq', name: '김종용', tenure: 12, role: '총무', track: '신학' },
+        { branchId: 'hq', name: '이성은', tenure: 20, role: '사무', track: '비신학' },
+        { branchId: 'hq', name: '이자경', tenure: 10, role: '디자인', track: '비신학' },
+        // 교회 청소년(2)
+        { branchId: 'dept_church_youth', name: '정현철', tenure: 16, role: '', track: '신학' },
+        { branchId: 'dept_church_youth', name: '정혜정', tenure: 6, role: '', track: '비신학' },
+        // 대학·청년 사역부 - 선교(2)
+        { branchId: 'dept_mission', name: '최한림', tenure: 14, role: '', track: '신학' },
+        { branchId: 'dept_mission', name: '박현혁', tenure: 16, role: '', track: '신학' },
+        // 대학·청년 사역부 - 훈련(1)
+        { branchId: 'dept_training', name: '이주연', tenure: 16, role: '', track: '비신학' },
+        // 출판부(3)
+        { branchId: 'dept_publishing', name: '김명일', tenure: 13, role: '', track: '신학' },
+        { branchId: 'dept_publishing', name: '유영옥', tenure: 37, role: '', track: '비신학' },
+        { branchId: 'dept_publishing', name: '노태수', tenure: 8, role: '', track: '신학' },
+        // 멤버케어(1)
+        { branchId: 'dept_membercare', name: '조종만', tenure: 40, role: '', track: '신학' },
+        // 영역운동연구소(1)
+        { branchId: 'dept_institute', name: '임우진', tenure: 31, role: '', track: '신학' },
+
+        // 서울남부(4)
+        { branchId: 'seoul_south', name: '이광염', tenure: 13, role: '', track: '신학' },
+        { branchId: 'seoul_south', name: '손지혜', tenure: 14, role: '', track: '비신학' },
+        { branchId: 'seoul_south', name: '이현준', tenure: 11, role: '', track: '신학' },
+        { branchId: 'seoul_south', name: '신재용', tenure: 2, role: '', track: '비신학' },
+
+        // 서울서부(6)
+        { branchId: 'seoul_west', name: '조유진', tenure: 14, role: '', track: '신학' },
+        { branchId: 'seoul_west', name: '윤상엽', tenure: 10, role: '', track: '신학' },
+        { branchId: 'seoul_west', name: '안광우', tenure: 5, role: '', track: '비신학' },
+        { branchId: 'seoul_west', name: '최희원', tenure: 4, role: '', track: '비신학' },
+        { branchId: 'seoul_west', name: '김성민', tenure: 5, role: '', track: '비신학' },
+        { branchId: 'seoul_west', name: '김송학', tenure: 2, role: '', track: '비신학' },
+
+        // 서울중부(5)
+        { branchId: 'seoul_central', name: '김혜선', tenure: 14, role: '', track: '비신학' },
+        { branchId: 'seoul_central', name: '강예림', tenure: 13, role: '', track: '비신학' },
+        { branchId: 'seoul_central', name: '황대준', tenure: 9, role: '', track: '신학' },
+        { branchId: 'seoul_central', name: '류선영', tenure: 6, role: '', track: '비신학', note: '건강검진 명단 "유선영" 표기' },
+        { branchId: 'seoul_central', name: '이수정', tenure: 5, role: '', track: '비신학' },
+
+        // 경기서부·북부·인천(1)
+        { branchId: 'gyeonggi_west_north_incheon', name: '오승훈', tenure: 8, role: '', track: '신학' },
+
+        // 경기동부·중부(6)
+        { branchId: 'gyeonggi_east_central', name: '강자옥', tenure: 25, role: '', track: '비신학' },
+        { branchId: 'gyeonggi_east_central', name: '김지효', tenure: 12, role: '', track: '신학' },
+        { branchId: 'gyeonggi_east_central', name: '오은태', tenure: 11, role: '', track: '신학' },
+        { branchId: 'gyeonggi_east_central', name: '안철영', tenure: 8, role: '', track: '신학' },
+        { branchId: 'gyeonggi_east_central', name: '백승우', tenure: 3, role: '', track: '비신학' },
+        { branchId: 'gyeonggi_east_central', name: '전병준', tenure: 2, role: '', track: '비신학' },
+
+        // 충청동부(5)
+        { branchId: 'chungcheong_east', name: '이비오', tenure: 13, role: '', track: '신학' },
+        { branchId: 'chungcheong_east', name: '김응수', tenure: 11, role: '', track: '신학' },
+        { branchId: 'chungcheong_east', name: '유하경', tenure: 4, role: '', track: '비신학' },
+        { branchId: 'chungcheong_east', name: '김민서', tenure: 1, role: '', track: '비신학' },
+        { branchId: 'chungcheong_east', name: '안예희', tenure: 1, role: '', track: '비신학' },
+
+        // 충청서부(4)
+        { branchId: 'chungcheong_west', name: '박덕혜', tenure: 21, role: '', track: '비신학' },
+        { branchId: 'chungcheong_west', name: '성염제', tenure: 9, role: '', track: '신학', note: '원본 표기 성영제/성염제' },
+        { branchId: 'chungcheong_west', name: '신민수', tenure: 4, role: '', track: '비신학' },
+        { branchId: 'chungcheong_west', name: '전혜진', tenure: 3, role: '', track: '비신학' },
+
+        // 전라(5)
+        { branchId: 'jeolla', name: '유세진', tenure: 15, role: '', track: '신학' },
+        { branchId: 'jeolla', name: '여우람', tenure: 8, role: '', track: '신학' },
+        { branchId: 'jeolla', name: '강지웅', tenure: 5, role: '', track: '비신학' },
+        { branchId: 'jeolla', name: '이유리', tenure: 4, role: '', track: '비신학' },
+        { branchId: 'jeolla', name: '조유강', tenure: 3, role: '', track: '비신학' },
+
+        // 전남동부(3)
+        { branchId: 'jeonnam_east', name: '김규형', tenure: 10, role: '', track: '신학' },
+        { branchId: 'jeonnam_east', name: '이보연', tenure: 8, role: '', track: '비신학' },
+        { branchId: 'jeonnam_east', name: '고은영', tenure: 2, role: '', track: '비신학' },
+
+        // 대구동부(3)
+        { branchId: 'daegu_east', name: '박동희', tenure: 13, role: '', track: '신학' },
+        { branchId: 'daegu_east', name: '김찬주', tenure: 10, role: '', track: '신학' },
+        { branchId: 'daegu_east', name: '정세은', tenure: 3, role: '', track: '비신학' },
+
+        // 대구서부(3)
+        { branchId: 'daegu_west', name: '오주원', tenure: 16, role: '', track: '신학' },
+        { branchId: 'daegu_west', name: '유수민', tenure: 7, role: '', track: '비신학' },
+        { branchId: 'daegu_west', name: '최수정', tenure: 3, role: '', track: '비신학' },
+
+        // 경북중부(2)
+        { branchId: 'gyeongbuk_central', name: '안성훈', tenure: 5, role: '', track: '비신학' },
+        { branchId: 'gyeongbuk_central', name: '이가은', tenure: 2, role: '', track: '비신학' },
+
+        // 경북서부(2)
+        { branchId: 'gyeongbuk_west', name: '서성욱', tenure: 13, role: '', track: '신학' },
+        { branchId: 'gyeongbuk_west', name: '송지현', tenure: 3, role: '', track: '비신학' },
+
+        // 경북동부(3)
+        { branchId: 'gyeongbuk_east', name: '정영수', tenure: 12, role: '', track: '신학' },
+        { branchId: 'gyeongbuk_east', name: '최혜민', tenure: 9, role: '', track: '비신학' },
+        { branchId: 'gyeongbuk_east', name: '김규리', tenure: 3, role: '', track: '비신학' },
+
+        // 울산(1)
+        { branchId: 'ulsan', name: '신승영', tenure: 2, role: '', track: '비신학' },
+
+        // 울산남부(2)
+        { branchId: 'ulsan_south', name: '공요한', tenure: 13, role: '', track: '신학' },
+        { branchId: 'ulsan_south', name: '송영록', tenure: 5, role: '', track: '비신학' },
+
+        // 경남진주(3)
+        { branchId: 'gyeongnam_jinju', name: '최재혁', tenure: 18, role: '', track: '신학' },
+        { branchId: 'gyeongnam_jinju', name: '장민석', tenure: 11, role: '', track: '신학' },
+        { branchId: 'gyeongnam_jinju', name: '주의찬', tenure: 7, role: '', track: '신학' },
+
+        // 경남서부(1)
+        { branchId: 'gyeongnam_west', name: '유찬양', tenure: 1, role: '', track: '비신학' },
+
+        // 경남창원(5)
+        { branchId: 'gyeongnam_changwon', name: '문효성', tenure: 14, role: '', track: '신학' },
+        { branchId: 'gyeongnam_changwon', name: '허주은', tenure: 10, role: '', track: '비신학' },
+        { branchId: 'gyeongnam_changwon', name: '정진우', tenure: 8, role: '', track: '신학' },
+        { branchId: 'gyeongnam_changwon', name: '서가은', tenure: 6, role: '', track: '비신학' },
+        { branchId: 'gyeongnam_changwon', name: '김서형', tenure: 4, role: '', track: '비신학' },
+
+        // 경남마산(5)
+        { branchId: 'gyeongnam_masan', name: '박건규', tenure: 8, role: '', track: '신학' },
+        { branchId: 'gyeongnam_masan', name: '김해미', tenure: 5, role: '', track: '비신학' },
+        { branchId: 'gyeongnam_masan', name: '곽동현', tenure: 3, role: '', track: '비신학' },
+        { branchId: 'gyeongnam_masan', name: '이건민', tenure: 2, role: '', track: '비신학' },
+        { branchId: 'gyeongnam_masan', name: '정지환', tenure: 1, role: '', track: '비신학' },
+
+        // 경남김해(1)
+        { branchId: 'gyeongnam_gimhae', name: '김가진', tenure: 8, role: '', track: '신학' },
+
+        // 부산(2)
+        { branchId: 'busan', name: '김균하', tenure: 9, role: '', track: '신학' },
+        { branchId: 'busan', name: '박주명', tenure: 4, role: '', track: '비신학' },
+
+        // 부산동부(2)
+        { branchId: 'busan_east', name: '김두한', tenure: 24, role: '', track: '신학' },
+        { branchId: 'busan_east', name: '원예경', tenure: 3, role: '', track: '비신학' },
+
+        // 부산서부(2)
+        { branchId: 'busan_west', name: '김영신', tenure: 15, role: '', track: '신학' },
+        { branchId: 'busan_west', name: '이준하', tenure: 3, role: '', track: '비신학' },
+
+        // 부산남부(1)
+        { branchId: 'busan_south', name: '김대호', tenure: 14, role: '', track: '신학' },
+
+        // 부산중부(1)
+        { branchId: 'busan_central', name: '김성대', tenure: 24, role: '', track: '신학' },
+
+        // 제주(1)
+        { branchId: 'jeju', name: '김현정', tenure: 10, role: '', track: '비신학' },
+
+        // 해외지부
+        { branchId: 'manila', name: '남효종', tenure: 28, role: '', track: '해외' },
+        { branchId: 'manila', name: '심동현', tenure: 17, role: '', track: '해외' },
+        { branchId: 'iloilo', name: '박현진', tenure: 26, role: '', track: '해외' },
+        { branchId: 'yanbian', name: '강연변', tenure: 11, role: '', track: '해외' },
+        { branchId: 'yanbian', name: '김우보', tenure: 10, role: '', track: '해외' },
+        { branchId: 'shanghai', name: '차상해', tenure: 32, role: '', track: '해외' },
+        { branchId: 'japan', name: '손만석', tenure: 28, role: '', track: '해외' },
+        { branchId: 'mongolia', name: '소율마', tenure: 14, role: '', track: '현지', note: '원본 표기: 율마/소 결합 및 건강검진 명단 "소욜마"' },
+        { branchId: 'mongolia', name: '하샤', tenure: 12, role: '', track: '현지' },
+        { branchId: 'bulgaria', name: '이범석', tenure: 8, role: '', track: '해외' },
+        { branchId: 'uzbekistan', name: '전주원', tenure: 8, role: '', track: '해외' }
+      ];
+
+      const people = [];
+      const inRosterNames = new Set();
+
+      rawRoster.forEach((item, idx) => {
+        inRosterNames.add(item.name);
+        people.push({
+          id: `staff_${idx + 1}`,
+          name: item.name,
+          branchId: item.branchId,
+          tenure: item.tenure,
+          role: item.role || '',
+          track: item.track || '미지정',
+          note: item.note || '',
+          supportRecords: initialRecordsMap[item.name] || []
+        });
+      });
+
+      // Out-of-roster beneficiaries (all beneficiaries not in rawRoster)
+      let outIdx = 1;
+      Object.keys(initialRecordsMap).forEach(name => {
+        if (!inRosterNames.has(name)) {
+          const recs = initialRecordsMap[name];
+          let defaultRole = '기타 지원';
+          let defaultNote = '';
+          if (recs.some(r => r.category === '안식년')) defaultRole = '안식년';
+          else if (recs.some(r => r.category === '육아휴직')) defaultRole = '육아휴직';
+          else if (recs.some(r => r.category === '신학연수')) defaultRole = '신학연수(M.div)';
+          else if (recs.some(r => r.category === '건강검진')) defaultRole = '건강검진 이력';
+
+          if (name === '안성복') {
+            defaultNote = '12월 안식년 지원비 명단 원문 표기: 아성복 (동일인 반영)';
+          }
+
+          people.push({
+            id: `out_${outIdx++}`,
+            name,
+            branchId: 'out_of_roster',
+            tenure: null,
+            role: defaultRole,
+            track: '미지정',
+            note: defaultNote,
+            supportRecords: recs
+          });
+        }
+      });
+
+      return {
+        people,
+        settings: {
+          requirePassword: false,
+          editPassword: 'sfc2026'
+        },
+        logs: [
+          {
+            time: '2026-12-07 기준',
+            message: 'SFC 공식 CI 적용 및 초기 데이터 로드 완료 (간사 현황 104명 + 현황표 외 수혜자 + 75회기 결산 + 11·12월 안식년 지원비 배재준·안성복·김슬기)'
+          }
+        ]
+      };
+    }
+
+    /**
+     * 4. MULTI-LAYER STATE INITIALIZATION
+     */
+    function loadInitialLocalState() {
+      try {
+        const embeddedEl = document.getElementById('sfc-embedded-state');
+        if (embeddedEl && embeddedEl.textContent && embeddedEl.textContent.trim() !== 'null') {
+          const baked = JSON.parse(embeddedEl.textContent);
+          if (baked && Array.isArray(baked.people)) {
+            return baked;
+          }
+        }
+      } catch (e) {
+        console.warn('Embedded state parse skipped:', e);
+      }
+
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (parsed && Array.isArray(parsed.people)) {
+            return parsed;
+          }
+        }
+      } catch (e) {
+        console.warn('localStorage load skipped:', e);
+      }
+
+      return buildInitialSeedState();
+    }
+
+    let appState = loadInitialLocalState();
+    let isEditMode = true;
+    let currentView = 'matrix';
+    let currentModalPersonId = null;
+    let qrTargetMode = 'select';
+
+    let db = null;
+    let auth = null;
+    let currentUser = null;
+    let docRef = null;
+    let isCloudReady = false;
+
+    const appId = typeof __app_id !== 'undefined' ? __app_id : 'sfc-staff-pooling-2026';
+
+    async function initOptionalFirebase() {
+      try {
+        if (typeof __firebase_config === 'undefined') {
+          setSyncBadge('local', '저장됨 · 브라우저 자동 저장');
+          return;
+        }
+
+        const firebaseConfig = JSON.parse(__firebase_config);
+        const app = initializeApp(firebaseConfig);
+        auth = getAuth(app);
+        db = getFirestore(app);
+
+        if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+          await signInWithCustomToken(auth, __initial_auth_token);
+        } else {
+          await signInAnonymously(auth);
+        }
+        currentUser = auth.currentUser;
+        if (!currentUser) return;
+
+        docRef = doc(db, 'artifacts', appId, 'public', 'data', 'sfc_pooling_dashboard', 'main_state_v3_ci');
+        const snap = await getDoc(docRef);
+        if (!snap.exists()) {
+          await setDoc(docRef, appState);
+        } else {
+          const remote = snap.data();
+          if (remote && Array.isArray(remote.people)) {
+            appState = {
+              people: remote.people,
+              settings: remote.settings || appState.settings,
+              logs: remote.logs || appState.logs
+            };
+            saveToLocalStorageOnly();
+          }
+        }
+
+        isCloudReady = true;
+        setSyncBadge('synced', '저장됨 · 클라우드 & 브라우저 동기화');
+
+        onSnapshot(
+          docRef,
+          (snapshot) => {
+            if (snapshot.exists()) {
+              const remote = snapshot.data();
+              if (remote && Array.isArray(remote.people)) {
+                appState = {
+                  people: remote.people,
+                  settings: remote.settings || appState.settings,
+                  logs: remote.logs || []
+                };
+                saveToLocalStorageOnly();
+                updateShareSettingsUI();
+                renderAll();
+              }
+            }
+          },
+          (err) => {
+            console.warn('Firestore snapshot warning:', err);
+          }
+        );
+
+        updateShareSettingsUI();
+        renderAll();
+      } catch (err) {
+        console.warn('Running in standalone browser mode:', err);
+        setSyncBadge('local', '저장됨 · 브라우저 자동 저장');
+      }
+    }
+
+    function saveToLocalStorageOnly() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+      } catch (e) {
+        console.error('localStorage save error:', e);
+      }
+    }
+
+    async function persistState(logMessage) {
+      const now = new Date();
+      const timeStr = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')} ${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+      const shortTime = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}:${String(now.getSeconds()).padStart(2, '0')}`;
+
+      if (logMessage) {
+        appState.logs = [{ time: timeStr, message: logMessage }, ...(appState.logs || [])].slice(0, 30);
+      }
+
+      saveToLocalStorageOnly();
+      renderAll();
+
+      if (isCloudReady && db && currentUser && docRef) {
+        setSyncBadge('saving', '저장 중...');
+        try {
+          await setDoc(docRef, appState);
+          setSyncBadge('synced', `저장됨 · ${shortTime} (클라우드+로컬)`);
+          showToast('지원기록이 저장되었습니다. (클라우드 & 브라우저 반영)', 'success');
+          return;
+        } catch (err) {
+          console.error('Cloud save failed, kept in localStorage:', err);
+        }
+      }
+
+      setSyncBadge('local', `저장됨 · ${shortTime} (브라우저 저장)`);
+      showToast('지원기록이 브라우저에 안전하게 저장되었습니다.', 'success');
+    }
+
+    window.manualSaveNow = async function() {
+      await persistState('수동 저장 실행 완료');
+    };
+
+    function setSyncBadge(status, text) {
+      const badge = document.getElementById('sync-status-badge');
+      const dot = document.getElementById('sync-status-dot');
+      const label = document.getElementById('sync-status-text');
+      label.textContent = text;
+
+      badge.className = 'inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold border ';
+      dot.className = 'w-1.5 h-1.5 rounded-full ';
+
+      if (status === 'synced' || status === 'local') {
+        badge.className += 'bg-emerald-50 text-emerald-700 border-emerald-200';
+        dot.className += 'bg-emerald-500';
+      } else if (status === 'saving') {
+        badge.className += 'bg-blue-50 text-blue-700 border-blue-200';
+        dot.className += 'bg-blue-500 animate-ping';
+      } else {
+        badge.className += 'bg-amber-50 text-amber-800 border-amber-200';
+        dot.className += 'bg-amber-500';
+      }
+    }
+
+    function showToast(msg, type = 'info') {
+      const container = document.getElementById('toast-container');
+      const el = document.createElement('div');
+      const colors = {
+        success: 'bg-[#093668] text-white border-[#169EB6]',
+        error: 'bg-rose-600 text-white border-rose-300',
+        info: 'bg-slate-800 text-white border-slate-400'
+      };
+      el.className = `pointer-events-auto px-4 py-3 rounded-xl shadow-lg border-l-4 text-xs font-semibold flex items-center gap-2 transition-all duration-300 ${colors[type] || colors.info}`;
+      el.textContent = msg;
+      container.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        setTimeout(() => el.remove(), 300);
+      }, 3200);
+    }
+
+    /**
+     * BRAND COLOR THEME TOGGLE (SFC BLUE #0E58A8 <-> SFC TEAL #169EB6)
+     */
+    window.setBrandTheme = function(theme) {
+      document.body.setAttribute('data-brand-theme', theme);
+      const blueBtn = document.getElementById('theme-btn-blue');
+      const tealBtn = document.getElementById('theme-btn-teal');
+      if (theme === 'teal') {
+        tealBtn.className = 'inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-[11px] font-bold bg-[#169EB6] text-white shadow-2xs transition cursor-pointer';
+        blueBtn.className = 'inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-[11px] font-bold text-slate-600 hover:text-[#0E58A8] transition cursor-pointer';
+        showToast('SFC 공식 청록(#169EB6) 브랜드 테마가 적용되었습니다.', 'info');
+      } else {
+        blueBtn.className = 'inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-[11px] font-bold bg-[#0E58A8] text-white shadow-2xs transition cursor-pointer';
+        tealBtn.className = 'inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-[11px] font-bold text-slate-600 hover:text-[#169EB6] transition cursor-pointer';
+        showToast('SFC 공식 파랑(#0E58A8) 브랜드 테마가 적용되었습니다.', 'info');
+      }
+      switchView(currentView);
+    };
+
+    /**
+     * 5. HELPER FUNCTIONS
+     */
+    function getBranchDef(branchId) {
+      return BRANCH_DEFS.find(b => b.id === branchId) || BRANCH_DEFS[BRANCH_DEFS.length - 1];
+    }
+
+    function getTenureBand(tenure) {
+      if (tenure === null || tenure === undefined || tenure === '') return 'none';
+      const n = Number(tenure);
+      if (n >= 16) return '16-40';
+      if (n >= 13) return '13-15';
+      if (n >= 10) return '10-12';
+      if (n >= 7) return '7-9';
+      if (n >= 4) return '4-6';
+      return '1-3';
+    }
+
+    function isNovDecSabbaticalRecord(rec) {
+      if (!rec || rec.category !== '안식년') return false;
+      const str = `${rec.period || ''} ${rec.note || ''}`;
+      return str.includes('11') || str.includes('12');
+    }
+
+    function formatAmountKRW(amount) {
+      if (amount === null || amount === undefined || amount === '' || Number(amount) === 0) return '-';
+      return `${Number(amount).toLocaleString('ko-KR')}원`;
+    }
+
+    function getFilterState() {
+      return {
+        search: document.getElementById('search-input').value.trim().toLowerCase(),
+        region: document.getElementById('region-filter').value,
+        support: document.getElementById('support-filter').value,
+        tenure: document.getElementById('tenure-filter').value
+      };
+    }
+
+    function matchesPersonFilter(person, filters) {
+      const branch = getBranchDef(person.branchId);
+      const recs = person.supportRecords || [];
+
+      if (filters.search) {
+        const matchName = person.name.toLowerCase().includes(filters.search);
+        const matchBranch = branch.name.toLowerCase().includes(filters.search);
+        const matchRole = person.role && person.role.toLowerCase().includes(filters.search);
+        const matchNote = person.note && person.note.toLowerCase().includes(filters.search);
+        const matchRec = recs.some(r =>
+          (r.category && r.category.toLowerCase().includes(filters.search)) ||
+          (r.period && r.period.toLowerCase().includes(filters.search)) ||
+          (r.note && r.note.toLowerCase().includes(filters.search))
+        );
+        if (!matchName && !matchBranch && !matchRole && !matchNote && !matchRec) return false;
+      }
+
+      if (filters.region !== 'all' && person.branchId !== 'out_of_roster') {
+        if (branch.region !== filters.region) return false;
+      }
+
+      if (filters.tenure !== 'all') {
+        if (person.tenure === null || person.tenure === undefined || person.tenure === '') return false;
+        if (getTenureBand(person.tenure) !== filters.tenure) return false;
+      }
+
+      if (filters.support === 'any_support') {
+        if (recs.length === 0) return false;
+      } else if (filters.support === 'nov_dec_sabbatical') {
+        if (!recs.some(r => isNovDecSabbaticalRecord(r))) return false;
+      } else if (filters.support !== 'all') {
+        if (!recs.some(r => r.category === filters.support)) return false;
+      }
+
+      return true;
+    }
+
+    /**
+     * 6. RENDERING PIPELINE
+     */
+    function renderAll() {
+      updateKPIs();
+      populateLedgerPeriodFilter();
+      applyFilters();
+      renderAuditLogs();
+      if (currentModalPersonId) {
+        const currentPerson = appState.people.find(p => p.id === currentModalPersonId);
+        if (currentPerson) refreshPersonModalView(currentPerson);
+      }
+      lucide.createIcons();
+    }
+
+    function updateKPIs() {
+      const inRoster = appState.people.filter(p => p.branchId !== 'out_of_roster');
+      const outRoster = appState.people.filter(p => p.branchId === 'out_of_roster');
+
+      const totalBeneficiaries = appState.people.filter(p => (p.supportRecords || []).length > 0);
+      const totalRecordsCount = appState.people.reduce((sum, p) => sum + (p.supportRecords || []).length, 0);
+      const inRosterBeneficiaries = inRoster.filter(p => (p.supportRecords || []).length > 0);
+      const outRosterBeneficiaries = outRoster.filter(p => (p.supportRecords || []).length > 0);
+
+      document.getElementById('kpi-roster-total').innerHTML = `${inRoster.length}<span class="text-base font-semibold ml-0.5">명</span>`;
+
+      const overseasCount = inRoster.filter(p => getBranchDef(p.branchId).region === 'overseas').length;
+      const domesticCount = inRoster.length - overseasCount;
+      document.getElementById('kpi-domestic-count').innerHTML = `국내 ${domesticCount}<span class="text-base font-semibold ml-0.5">명</span>`;
+      document.getElementById('kpi-overseas-count').textContent = `해외·현지 ${overseasCount}명`;
+
+      document.getElementById('kpi-total-beneficiaries').innerHTML = `${totalBeneficiaries.length}<span class="text-base font-semibold ml-0.5">명</span>`;
+      document.getElementById('kpi-total-records').textContent = `총 ${totalRecordsCount}건 기록`;
+      document.getElementById('kpi-in-roster-count').textContent = inRosterBeneficiaries.length;
+      document.getElementById('kpi-out-roster-count').textContent = outRosterBeneficiaries.length;
+
+      const novDecPeople = appState.people.filter(p => (p.supportRecords || []).some(r => isNovDecSabbaticalRecord(r)));
+      const novDecContainer = document.getElementById('kpi-nov-dec-list');
+      if (novDecPeople.length === 0) {
+        novDecContainer.innerHTML = `<span class="text-xs text-amber-800">등록된 대상자 없음</span>`;
+      } else {
+        novDecContainer.innerHTML = novDecPeople.map(p => `
+          <button onclick="openPersonModalById('${p.id}')" class="px-2.5 py-1 rounded-lg bg-white hover:bg-amber-100 text-amber-950 font-bold text-xs sm:text-sm border border-amber-300 shadow-2xs transition cursor-pointer">
+            ${p.name} <span class="text-[11px] font-medium text-amber-700">(11·12월)</span>
+          </button>
+        `).join('');
+      }
+    }
+
+    function renderSupportBadges(records, compact = false) {
+      if (!records || records.length === 0) return '';
+      return `
+        <div class="flex flex-wrap gap-1 ${compact ? 'mt-1' : 'mt-1.5'}">
+          ${records.map(r => {
+            const meta = CATEGORY_META[r.category] || CATEGORY_META['기타'];
+            const isNovDec = isNovDecSabbaticalRecord(r);
+            const badgeCls = isNovDec ? meta.highlightBadgeClass : meta.badgeClass;
+            const periodTag = r.period ? `(${r.period})` : '';
+            return `<span class="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] leading-tight border ${badgeCls}">${r.category}${periodTag}</span>`;
+          }).join('')}
+        </div>
+      `;
+    }
+
+    function renderStaffChip(person) {
+      const recs = person.supportRecords || [];
+      const hasNewSabbatical = recs.some(r => isNovDecSabbaticalRecord(r));
+      const hasSupport = recs.length > 0;
+
+      let cardBorder = 'border-[#DCE6F0] bg-white hover:border-[#0E58A8] hover:shadow-2xs';
+      if (hasNewSabbatical) {
+        cardBorder = 'border-amber-400 bg-amber-50/75 hover:border-amber-500 shadow-2xs';
+      } else if (hasSupport) {
+        cardBorder = 'border-[#169EB6]/45 bg-[#169EB6]/[0.03] hover:border-[#0E58A8]';
+      }
+
+      const tenureText = (person.tenure !== null && person.tenure !== undefined && person.tenure !== '')
+        ? `(${person.tenure}${person.role ? '/' + person.role : ''})`
+        : (person.role ? `(${person.role})` : '');
+
+      return `
+        <button
+          type="button"
+          onclick="openPersonModalById('${person.id}')"
+          class="w-full text-left p-2 rounded-xl border ${cardBorder} transition group cursor-pointer block relative"
+        >
+          <div class="flex items-center justify-between gap-1">
+            <div class="flex items-center gap-1 flex-wrap">
+              <span class="font-bold text-slate-900 text-xs sm:text-[13px] group-hover:text-[#0E58A8] transition">${person.name}</span>
+              <span class="text-[11px] font-medium text-slate-500">${tenureText}</span>
+            </div>
+            <div class="flex items-center gap-1 shrink-0">
+              ${isEditMode ? '<span class="px-1.5 py-0.2 rounded bg-slate-100 group-hover:bg-[#0E58A8]/10 text-[10px] font-bold text-slate-500 group-hover:text-[#0E58A8]">+기록</span>' : ''}
+              ${hasSupport ? '<span class="w-1.5 h-1.5 rounded-full bg-[#169EB6]"></span>' : ''}
+            </div>
+          </div>
+          ${renderSupportBadges(recs, true)}
+        </button>
+      `;
+    }
+
+    function renderMatrixView(filters) {
+      const tbody = document.getElementById('matrix-tbody');
+      const bands = ['16-40', '13-15', '10-12', '7-9', '4-6', '1-3'];
+      let visibleStaffCount = 0;
+
+      const rosterBranches = BRANCH_DEFS.filter(b => b.id !== 'out_of_roster');
+
+      const rowsHtml = rosterBranches.map((branch, idx) => {
+        if (filters.region !== 'all' && branch.region !== filters.region) return '';
+
+        const branchStaff = appState.people.filter(p => p.branchId === branch.id);
+        const filteredStaff = branchStaff.filter(p => matchesPersonFilter(p, filters));
+
+        const isFilteringSpecific = filters.search || filters.support !== 'all' || filters.tenure !== 'all';
+        if (isFilteringSpecific && filteredStaff.length === 0) return '';
+
+        visibleStaffCount += filteredStaff.length;
+        const rowBg = idx % 2 === 0 ? 'bg-white' : 'bg-[#F4F8FB]/50';
+
+        const cellsHtml = bands.map(band => {
+          const staffInBand = filteredStaff.filter(p => getTenureBand(p.tenure) === band);
+          if (staffInBand.length === 0) {
+            return `<td class="p-2.5 align-top border-r border-slate-100 text-center text-slate-300 text-xs">-</td>`;
+          }
+          return `
+            <td class="p-2 align-top border-r border-[#DCE6F0]/70 space-y-1.5">
+              ${staffInBand.map(p => renderStaffChip(p)).join('')}
+            </td>
+          `;
+        }).join('');
+
+        return `
+          <tr class="${rowBg} hover:bg-[#0E58A8]/[0.03] transition">
+            <td class="py-3 px-4 align-top sticky left-0 z-10 ${idx % 2 === 0 ? 'bg-white' : 'bg-[#F8FBFD]'} border-r border-[#DCE6F0] sticky-col-shadow">
+              <div class="font-extrabold text-[#093668] text-xs sm:text-sm">${branch.name}</div>
+              <div class="text-[10px] font-semibold text-[#169EB6] mt-0.5">${branch.regionLabel}</div>
+              ${branch.totalNote ? `<div class="text-[10px] text-slate-400 mt-1 leading-tight">${branch.totalNote}</div>` : ''}
+            </td>
+            ${cellsHtml}
+            <td class="py-3 px-2 align-top text-center font-extrabold text-[#093668] text-xs sm:text-sm">
+              ${isFilteringSpecific ? `<span class="text-[#0E58A8]">${filteredStaff.length}</span><span class="text-[10px] text-slate-400 font-normal">/${branchStaff.length}</span>` : branchStaff.length}
+            </td>
+          </tr>
+        `;
+      }).join('');
+
+      tbody.innerHTML = rowsHtml.trim() || `
+        <tr>
+          <td colspan="8" class="py-12 text-center text-slate-400 text-sm">
+            검색 및 필터 조건에 일치하는 현황표 내 간사가 없습니다. 하단의 '현황표 외 풀링비 수혜 간사' 섹션을 확인해주세요.
+          </td>
+        </tr>
+      `;
+
+      return visibleStaffCount;
+    }
+
+    function renderCardsView(filters) {
+      const container = document.getElementById('branch-cards-container');
+      let visibleStaffCount = 0;
+
+      const rosterBranches = BRANCH_DEFS.filter(b => b.id !== 'out_of_roster');
+
+      const cardsHtml = rosterBranches.map(branch => {
+        if (filters.region !== 'all' && branch.region !== filters.region) return '';
+
+        const branchStaff = appState.people.filter(p => p.branchId === branch.id);
+        const filteredStaff = branchStaff.filter(p => matchesPersonFilter(p, filters));
+
+        const isFilteringSpecific = filters.search || filters.support !== 'all' || filters.tenure !== 'all';
+        if (isFilteringSpecific && filteredStaff.length === 0) return '';
+
+        visibleStaffCount += filteredStaff.length;
+        const sortedStaff = [...filteredStaff].sort((a, b) => (Number(b.tenure) || 0) - (Number(a.tenure) || 0));
+
+        return `
+          <div class="bg-white rounded-2xl border border-[#DCE6F0] shadow-xs p-4 sm:p-5 flex flex-col justify-between print-break-inside sfc-slash-card">
+            <div>
+              <div class="flex items-center justify-between pb-3 mb-3 border-b border-slate-100">
+                <div>
+                  <span class="text-[11px] font-bold text-[#169EB6]">${branch.regionLabel}</span>
+                  <h3 class="text-base font-extrabold text-[#093668]">${branch.name}</h3>
+                </div>
+                <span class="px-2.5 py-1 rounded-xl bg-[#0E58A8]/10 text-[#0E58A8] text-xs font-extrabold">
+                  ${isFilteringSpecific ? `${filteredStaff.length} / ${branchStaff.length}명` : `${branchStaff.length}명`}
+                </span>
+              </div>
+
+              ${sortedStaff.length === 0 ? `
+                <p class="text-xs text-slate-400 py-4 text-center">소속 간사 없음 ${branch.totalNote ? `(${branch.totalNote})` : ''}</p>
+              ` : `
+                <div class="space-y-2">
+                  ${sortedStaff.map(p => renderStaffChip(p)).join('')}
+                </div>
+              `}
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      container.innerHTML = cardsHtml.trim() || `
+        <div class="col-span-full bg-white rounded-2xl border border-[#DCE6F0] p-10 text-center text-slate-400 text-sm">
+          조건에 일치하는 지부 및 간사가 없습니다.
+        </div>
+      `;
+
+      return visibleStaffCount;
+    }
+
+    function renderCategoryView(filters) {
+      const container = document.getElementById('category-cards-container');
+
+      const cardsHtml = SUPPORT_CATEGORIES.map(catName => {
+        if (filters.support !== 'all' && filters.support !== 'any_support' && filters.support !== 'nov_dec_sabbatical' && filters.support !== catName) {
+          return '';
+        }
+        if (filters.support === 'nov_dec_sabbatical' && catName !== '안식년') {
+          return '';
+        }
+
+        const meta = CATEGORY_META[catName] || CATEGORY_META['기타'];
+        const matchedPeople = appState.people.filter(person => {
+          const recs = person.supportRecords || [];
+          const hasCat = filters.support === 'nov_dec_sabbatical'
+            ? recs.some(r => isNovDecSabbaticalRecord(r))
+            : recs.some(r => r.category === catName);
+          if (!hasCat) return false;
+          return matchesPersonFilter(person, { ...filters, support: 'all' });
+        });
+
+        matchedPeople.sort((a, b) => a.name.localeCompare(b.name, 'ko'));
+
+        if ((filters.search || filters.region !== 'all' || filters.tenure !== 'all') && matchedPeople.length === 0) {
+          return '';
+        }
+
+        return `
+          <div class="bg-white rounded-2xl border border-[#DCE6F0] shadow-xs overflow-hidden print-break-inside">
+            <div class="px-5 py-3.5 border-b ${meta.cardHeaderClass} flex items-center justify-between gap-2">
+              <div>
+                <h3 class="font-extrabold text-sm sm:text-base">${catName}</h3>
+                <p class="text-[11px] opacity-80 mt-0.5">${meta.description}</p>
+              </div>
+              <span class="px-2.5 py-1 rounded-xl bg-white/90 text-xs font-extrabold shadow-2xs shrink-0">
+                ${matchedPeople.length}명
+              </span>
+            </div>
+            <div class="p-4">
+              <div class="text-[11px] font-semibold text-slate-500 mb-3">${meta.amountInfo}</div>
+              ${matchedPeople.length === 0 ? `
+                <p class="text-xs text-slate-400 py-3 text-center">등록된 수혜 기록이 없습니다. [+ 지원기록 추가]로 등록할 수 있습니다.</p>
+              ` : `
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                  ${matchedPeople.map(p => {
+                    const branch = getBranchDef(p.branchId);
+                    const inRoster = p.branchId !== 'out_of_roster';
+                    const catRecs = (p.supportRecords || []).filter(r => r.category === catName);
+                    const summaryNote = catRecs.map(r => `${r.period ? '[' + r.period + '] ' : ''}${r.note}`).join(' / ');
+                    return `
+                      <button
+                        type="button"
+                        onclick="openPersonModalById('${p.id}')"
+                        class="p-2.5 rounded-xl border border-[#DCE6F0] hover:border-[#0E58A8] bg-[#F4F8FB]/70 hover:bg-blue-50/30 text-left transition flex items-center justify-between gap-2 cursor-pointer"
+                      >
+                        <div>
+                          <div class="flex items-center gap-1.5">
+                            <span class="font-bold text-slate-900 text-xs sm:text-sm">${p.name}</span>
+                            <span class="text-[11px] text-slate-500">
+                              ${inRoster ? `${branch.name}${p.tenure ? ' · ' + p.tenure + '년차' : ''}` : (p.role || '현황표 외')}
+                            </span>
+                          </div>
+                          ${summaryNote ? `<div class="text-[10px] text-slate-600 mt-0.5 line-clamp-1">${summaryNote}</div>` : ''}
+                        </div>
+                        <span class="px-1.5 py-0.5 rounded text-[10px] font-bold ${inRoster ? 'bg-[#0E58A8]/10 text-[#0E58A8]' : 'bg-amber-100 text-amber-900'} shrink-0">
+                          ${catRecs.length}건
+                        </span>
+                      </button>
+                    `;
+                  }).join('')}
+                </div>
+              `}
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      container.innerHTML = cardsHtml.trim() || `
+        <div class="col-span-full bg-white rounded-2xl border border-[#DCE6F0] p-10 text-center text-slate-400 text-sm">
+          선택한 조건에 해당하는 풀링비 지원 내역이 없습니다.
+        </div>
+      `;
+    }
+
+    function populateLedgerPeriodFilter() {
+      const select = document.getElementById('ledger-period-filter');
+      if (!select) return;
+      const currentVal = select.value;
+      const periods = new Set();
+      appState.people.forEach(p => {
+        (p.supportRecords || []).forEach(r => {
+          if (r.period) periods.add(r.period);
+        });
+      });
+      const sortedPeriods = Array.from(periods).sort((a, b) => b.localeCompare(a, 'ko'));
+      select.innerHTML = `<option value="all">📅 지급 시기/회기 전체</option>` +
+        sortedPeriods.map(per => `<option value="${per}">${per}</option>`).join('');
+      if (periods.has(currentVal)) select.value = currentVal;
+    }
+
+    function renderLedgerView(filters) {
+      const tbody = document.getElementById('ledger-tbody');
+      const periodFilter = document.getElementById('ledger-period-filter').value;
+      const allRows = [];
+
+      appState.people.forEach(person => {
+        const branch = getBranchDef(person.branchId);
+        if (filters.region !== 'all' && person.branchId !== 'out_of_roster' && branch.region !== filters.region) return;
+        if (filters.tenure !== 'all' && getTenureBand(person.tenure) !== filters.tenure) return;
+
+        (person.supportRecords || []).forEach(rec => {
+          if (periodFilter !== 'all' && rec.period !== periodFilter) return;
+          if (filters.support === 'nov_dec_sabbatical' && !isNovDecSabbaticalRecord(rec)) return;
+          if (filters.support !== 'all' && filters.support !== 'any_support' && filters.support !== 'nov_dec_sabbatical' && rec.category !== filters.support) return;
+
+          if (filters.search) {
+            const hay = `${person.name} ${branch.name} ${rec.category} ${rec.period} ${rec.note}`.toLowerCase();
+            if (!hay.includes(filters.search)) return;
+          }
+
+          allRows.push({ person, branch, rec });
+        });
+      });
+
+      allRows.sort((a, b) => {
+        const aNew = isNovDecSabbaticalRecord(a.rec) ? 1 : 0;
+        const bNew = isNovDecSabbaticalRecord(b.rec) ? 1 : 0;
+        if (aNew !== bNew) return bNew - aNew;
+        const pCmp = (b.rec.period || '').localeCompare(a.rec.period || '', 'ko');
+        if (pCmp !== 0) return pCmp;
+        return a.person.name.localeCompare(b.person.name, 'ko');
+      });
+
+      if (allRows.length === 0) {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="7" class="py-10 text-center text-slate-400 text-xs sm:text-sm">
+              조건에 일치하는 지원기록이 없습니다. 상단 [+ 새 지원기록 등록] 버튼으로 기록을 추가해보세요.
+            </td>
+          </tr>
+        `;
+        return 0;
+      }
+
+      tbody.innerHTML = allRows.map(({ person, branch, rec }) => {
+        const meta = CATEGORY_META[rec.category] || CATEGORY_META['기타'];
+        const isNovDec = isNovDecSabbaticalRecord(rec);
+        const badgeCls = isNovDec ? meta.highlightBadgeClass : meta.badgeClass;
+
+        return `
+          <tr class="${isNovDec ? 'bg-amber-50/50' : 'hover:bg-[#F4F8FB]'} transition">
+            <td class="py-3 px-4 font-mono text-xs font-bold text-slate-700">${rec.period || '-'}</td>
+            <td class="py-3 px-3">
+              <span class="inline-flex items-center px-2 py-0.5 rounded text-xs border ${badgeCls}">${rec.category}</span>
+            </td>
+            <td class="py-3 px-3">
+              <button onclick="openPersonModalById('${person.id}')" class="font-bold text-[#093668] hover:text-[#0E58A8] hover:underline cursor-pointer">
+                ${person.name}
+              </button>
+            </td>
+            <td class="py-3 px-3 text-xs text-slate-600">${branch.name}</td>
+            <td class="py-3 px-3 text-right font-mono text-xs font-semibold text-slate-800">${formatAmountKRW(rec.amount)}</td>
+            <td class="py-3 px-3 text-xs text-slate-700">${rec.note || '-'}</td>
+            <td class="py-3 px-4 text-center">
+              <div class="inline-flex items-center gap-1">
+                <button onclick="openEditSingleRecord('${person.id}', '${rec.id}')" class="px-2 py-1 rounded-lg bg-blue-50 hover:bg-blue-100 text-[#0E58A8] text-[11px] font-bold transition cursor-pointer">
+                  수정
+                </button>
+                <button onclick="deleteSingleRecordFromLedger(this, '${person.id}', '${rec.id}')" class="px-2 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 text-[11px] font-bold transition cursor-pointer">
+                  삭제
+                </button>
+              </div>
+            </td>
+          </tr>
+        `;
+      }).join('');
+
+      return allRows.length;
+    }
+
+    function renderOutOfRosterSection(filters) {
+      const grid = document.getElementById('out-of-roster-grid');
+      const countBadge = document.getElementById('out-roster-badge-count');
+
+      const outPeople = appState.people.filter(p => p.branchId === 'out_of_roster');
+      const filtered = outPeople.filter(p => matchesPersonFilter(p, filters));
+
+      filtered.sort((a, b) => {
+        const aNew = (a.supportRecords || []).some(r => isNovDecSabbaticalRecord(r)) ? 1 : 0;
+        const bNew = (b.supportRecords || []).some(r => isNovDecSabbaticalRecord(r)) ? 1 : 0;
+        if (aNew !== bNew) return bNew - aNew;
+        return a.name.localeCompare(b.name, 'ko');
+      });
+
+      countBadge.textContent = `표시 ${filtered.length}명 / 전체 ${outPeople.length}명`;
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `
+          <div class="col-span-full py-6 text-center text-xs text-amber-800/70">
+            현재 필터 조건에 해당하는 '현황표 외 풀링비 수혜 간사'가 없습니다.
+          </div>
+        `;
+        return 0;
+      }
+
+      grid.innerHTML = filtered.map(p => {
+        const isNovDec = (p.supportRecords || []).some(r => isNovDecSabbaticalRecord(r));
+        return `
+          <button
+            type="button"
+            onclick="openPersonModalById('${p.id}')"
+            class="text-left p-3.5 rounded-xl border ${isNovDec ? 'border-amber-400 bg-amber-50/90 shadow-2xs' : 'border-[#DCE6F0] bg-[#F4F8FB]/70 hover:bg-white'} hover:border-[#0E58A8] transition cursor-pointer flex flex-col justify-between"
+          >
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-1">
+                <span class="font-bold text-slate-900 text-sm">${p.name}</span>
+                <div class="flex items-center gap-1">
+                  ${isEditMode ? '<span class="px-1.5 py-0.5 rounded bg-white/80 text-[10px] font-bold text-amber-800 border border-amber-200">+기록</span>' : ''}
+                  <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${isNovDec ? 'bg-amber-600 text-white' : 'bg-slate-200/80 text-slate-700'}">
+                    ${p.role || '현황표 외'}
+                  </span>
+                </div>
+              </div>
+              ${isNovDec ? `<p class="text-[11px] font-bold text-amber-900 mb-1">★ 11월 · 12월 안식년 지원비 추가</p>` : ''}
+            </div>
+            ${renderSupportBadges(p.supportRecords, false)}
+          </button>
+        `;
+      }).join('');
+
+      return filtered.length;
+    }
+
+    function renderAuditLogs() {
+      const list = document.getElementById('audit-log-list');
+      const logs = appState.logs || [];
+      if (logs.length === 0) {
+        list.innerHTML = `<p class="text-slate-400">기록된 변경 이력이 없습니다.</p>`;
+        return;
+      }
+      list.innerHTML = logs.map(l => `
+        <div class="flex items-start gap-2 py-1 border-b border-slate-100 last:border-0">
+          <span class="font-mono text-[11px] text-slate-400 shrink-0">${l.time}</span>
+          <span class="text-slate-700">${l.message}</span>
+        </div>
+      `).join('');
+    }
+
+    /**
+     * 7. VIEW SWITCHING & FILTERING
+     */
+    window.switchView = function(viewName) {
+      currentView = viewName;
+      const primaryColor = document.body.getAttribute('data-brand-theme') === 'teal' ? 'bg-[#169EB6]' : 'bg-[#0E58A8]';
+      document.querySelectorAll('.view-tab').forEach(btn => {
+        btn.classList.remove('bg-[#0E58A8]', 'bg-[#169EB6]', 'text-white', 'shadow-xs');
+        btn.classList.add('text-slate-600');
+      });
+      const activeBtn = document.getElementById(`tab-${viewName}`);
+      activeBtn.classList.add(primaryColor, 'text-white', 'shadow-xs');
+      activeBtn.classList.remove('text-slate-600');
+
+      document.getElementById('view-matrix').classList.toggle('hidden', viewName !== 'matrix');
+      document.getElementById('view-cards').classList.toggle('hidden', viewName !== 'cards');
+      document.getElementById('view-category').classList.toggle('hidden', viewName !== 'category');
+      document.getElementById('view-ledger').classList.toggle('hidden', viewName !== 'ledger');
+
+      applyFilters();
+      lucide.createIcons();
+    };
+
+    window.applyFilters = function() {
+      const filters = getFilterState();
+      const outRosterCount = renderOutOfRosterSection(filters);
+
+      const resultLabel = document.getElementById('filter-result-count');
+      if (currentView === 'matrix') {
+        const cnt = renderMatrixView(filters);
+        resultLabel.textContent = `현황표 ${cnt}명 · 현황표 외 ${outRosterCount}명 표시 중`;
+      } else if (currentView === 'cards') {
+        const cnt = renderCardsView(filters);
+        resultLabel.textContent = `현황표 ${cnt}명 · 현황표 외 ${outRosterCount}명 표시 중`;
+      } else if (currentView === 'category') {
+        renderCategoryView(filters);
+        resultLabel.textContent = `전체 12개 지원 항목 기준 표시 중`;
+      } else if (currentView === 'ledger') {
+        const recCnt = renderLedgerView(filters);
+        resultLabel.textContent = `지원기록 총 ${recCnt}건 표시 중`;
+      }
+      lucide.createIcons();
+    };
+
+    window.resetFilters = function() {
+      document.getElementById('search-input').value = '';
+      document.getElementById('region-filter').value = 'all';
+      document.getElementById('support-filter').value = 'all';
+      document.getElementById('tenure-filter').value = 'all';
+      const ledgerPer = document.getElementById('ledger-period-filter');
+      if (ledgerPer) ledgerPer.value = 'all';
+      applyFilters();
+    };
+
+    /**
+     * 8. EDIT MODE TOGGLE (OPTIONAL PASSWORD)
+     */
+    window.toggleEditMode = function() {
+      if (isEditMode) {
+        setEditModeState(false);
+        showToast('열람 전용 모드로 전환되었습니다.', 'info');
+        return;
+      }
+
+      if (appState.settings && appState.settings.requirePassword) {
+        document.getElementById('pw-prompt-input').value = '';
+        document.getElementById('pw-prompt-error').classList.add('hidden');
+        const modal = document.getElementById('pw-prompt-modal');
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+        setTimeout(() => document.getElementById('pw-prompt-input').focus(), 100);
+      } else {
+        setEditModeState(true);
+        showToast('편집 모드가 활성화되었습니다.', 'success');
+      }
+    };
+
+    window.verifyEditPassword = function(e) {
+      e.preventDefault();
+      const input = document.getElementById('pw-prompt-input').value;
+      const correct = (appState.settings && appState.settings.editPassword) || 'sfc2026';
+      if (input === correct) {
+        hidePwPromptModal();
+        setEditModeState(true);
+        showToast('인증 완료! 편집 모드가 활성화되었습니다.', 'success');
+      } else {
+        document.getElementById('pw-prompt-error').classList.remove('hidden');
+      }
+    };
+
+    window.hidePwPromptModal = function() {
+      const modal = document.getElementById('pw-prompt-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    };
+
+    function setEditModeState(active) {
+      isEditMode = active;
+      const btn = document.getElementById('btn-edit-mode');
+      const label = document.getElementById('label-edit-mode');
+      const icon = document.getElementById('icon-edit-mode');
+      const banner = document.getElementById('edit-mode-banner');
+
+      if (active) {
+        btn.className = 'inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold text-emerald-950 bg-emerald-50 hover:bg-emerald-100 border border-emerald-300 transition cursor-pointer';
+        label.textContent = '편집 ON';
+        icon.setAttribute('data-lucide', 'edit-3');
+        banner.classList.remove('hidden');
+      } else {
+        btn.className = 'inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold text-slate-600 bg-slate-100 hover:bg-slate-200 border border-slate-300 transition cursor-pointer';
+        label.textContent = '열람 모드';
+        icon.setAttribute('data-lucide', 'lock');
+        banner.classList.add('hidden');
+      }
+      applyFilters();
+      lucide.createIcons();
+    }
+
+    function ensureEditPermission() {
+      if (isEditMode) return true;
+      toggleEditMode();
+      return false;
+    }
+
+    /**
+     * 9. PERSON MODAL & INLINE SUPPORT RECORD CRUD
+     */
+    function populateBranchSelect() {
+      const select = document.getElementById('edit-branch');
+      select.innerHTML = BRANCH_DEFS.map(b => `<option value="${b.id}">${b.name} (${b.regionLabel})</option>`).join('');
+    }
+
+    function populateCategorySelect(selectEl) {
+      selectEl.innerHTML = SUPPORT_CATEGORIES.map(c => `<option value="${c}">${c}</option>`).join('');
+    }
+
+    function refreshPersonModalView(person) {
+      const branch = getBranchDef(person.branchId);
+      const inRoster = person.branchId !== 'out_of_roster';
+
+      document.getElementById('pm-avatar').textContent = person.name.charAt(0);
+      document.getElementById('pm-title-name').textContent = person.name;
+
+      const roleBadge = document.getElementById('pm-role-badge');
+      if (person.role) {
+        roleBadge.textContent = person.role;
+        roleBadge.classList.remove('hidden');
+      } else {
+        roleBadge.classList.add('hidden');
+      }
+
+      document.getElementById('pm-subtitle').textContent = inRoster
+        ? `${branch.regionLabel} · ${branch.name}${person.tenure ? ' · ' + person.tenure + '년차' : ''}`
+        : `2026.10.07 연차별 현황표 외 (${person.role || '기타 지원'})`;
+
+      document.getElementById('pm-branch-detail').textContent = `${branch.name} (${branch.regionLabel})`;
+      document.getElementById('pm-tenure-detail').textContent = (person.tenure !== null && person.tenure !== undefined && person.tenure !== '')
+        ? `${person.tenure}년차 (${getTenureBand(person.tenure)}년차 구간)`
+        : '연차 미기재';
+      document.getElementById('pm-category-detail').textContent = `${person.track || '미지정'}${person.role ? ' / ' + person.role : ''}`;
+
+      const noteBox = document.getElementById('pm-note-box');
+      if (person.note) {
+        noteBox.textContent = `※ 비고/메모: ${person.note}`;
+        noteBox.classList.remove('hidden');
+      } else {
+        noteBox.classList.add('hidden');
+      }
+
+      const recs = person.supportRecords || [];
+      document.getElementById('pm-record-count').textContent = recs.length;
+
+      const supportListEl = document.getElementById('pm-support-list');
+      if (recs.length === 0) {
+        supportListEl.innerHTML = `
+          <div class="p-5 rounded-xl bg-[#F4F8FB] border border-dashed border-slate-300 text-xs text-slate-500 text-center">
+            등록된 지원기록이 없습니다. 우측 상단 <strong>[+ 새 지원기록 추가]</strong> 버튼을 눌러 첫 지원기록을 등록하세요.
+          </div>
+        `;
+      } else {
+        supportListEl.innerHTML = recs.map(r => {
+          const meta = CATEGORY_META[r.category] || CATEGORY_META['기타'];
+          const isHighlight = isNovDecSabbaticalRecord(r);
+          const badgeCls = isHighlight ? meta.highlightBadgeClass : meta.badgeClass;
+
+          return `
+            <div class="p-3.5 rounded-xl border ${isHighlight ? 'border-amber-300 bg-amber-50/80' : 'border-[#DCE6F0] bg-[#F4F8FB]/70'} flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+              <div class="space-y-1">
+                <div class="flex items-center gap-2 flex-wrap">
+                  <span class="px-2 py-0.5 rounded text-xs border ${badgeCls}">${r.category}</span>
+                  <span class="px-2 py-0.5 rounded bg-white border border-slate-200 font-mono text-[11px] font-bold text-slate-700">${r.period || '시기 미지정'}</span>
+                  ${r.amount ? `<span class="font-mono text-xs font-bold text-[#0E58A8]">${formatAmountKRW(r.amount)}</span>` : ''}
+                </div>
+                <p class="text-xs text-slate-800 font-medium">${r.note || '-'}</p>
+              </div>
+
+              <div class="flex items-center gap-1.5 shrink-0 self-end sm:self-center">
+                <button type="button" onclick="openPersonInlineRecordForm('${r.id}')" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-white hover:bg-blue-50 text-[#0E58A8] border border-slate-200 hover:border-blue-300 text-xs font-bold transition cursor-pointer">
+                  <i data-lucide="edit-2" class="w-3 h-3"></i>
+                  수정
+                </button>
+                <button type="button" onclick="deletePersonInlineRecord(this, '${r.id}')" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-white hover:bg-rose-50 text-rose-700 border border-slate-200 hover:border-rose-300 text-xs font-bold transition cursor-pointer">
+                  <i data-lucide="trash-2" class="w-3 h-3"></i>
+                  삭제
+                </button>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+    }
+
+    window.openPersonModalById = function(personId) {
+      const person = appState.people.find(p => p.id === personId);
+      if (!person) return;
+
+      currentModalPersonId = person.id;
+      closePersonInlineRecordForm();
+      refreshPersonModalView(person);
+      setPersonModalMode('view');
+
+      const modal = document.getElementById('person-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      lucide.createIcons();
+    };
+
+    window.openPersonInlineRecordForm = function(recordId = null) {
+      if (!ensureEditPermission()) return;
+      const person = appState.people.find(p => p.id === currentModalPersonId);
+      if (!person) return;
+
+      const form = document.getElementById('pm-inline-record-form');
+      const catSelect = document.getElementById('pm-rec-category');
+      populateCategorySelect(catSelect);
+
+      if (recordId) {
+        const rec = (person.supportRecords || []).find(r => r.id === recordId);
+        if (!rec) return;
+        document.getElementById('pm-rec-form-title').textContent = '지원기록 수정';
+        document.getElementById('pm-rec-id').value = rec.id;
+        catSelect.value = rec.category;
+        document.getElementById('pm-rec-period').value = rec.period || '';
+        document.getElementById('pm-rec-amount').value = rec.amount || '';
+        document.getElementById('pm-rec-note').value = rec.note || '';
+      } else {
+        document.getElementById('pm-rec-form-title').textContent = `새 지원기록 추가 (${person.name})`;
+        document.getElementById('pm-rec-id').value = '';
+        catSelect.value = '안식년';
+        document.getElementById('pm-rec-period').value = '2027.01';
+        document.getElementById('pm-rec-amount').value = '';
+        document.getElementById('pm-rec-note').value = '';
+      }
+
+      form.classList.remove('hidden');
+      lucide.createIcons();
+      document.getElementById('pm-rec-note').focus();
+    };
+
+    window.closePersonInlineRecordForm = function() {
+      const form = document.getElementById('pm-inline-record-form');
+      if (form) form.classList.add('hidden');
+    };
+
+    window.savePersonInlineRecord = async function(e) {
+      e.preventDefault();
+      const person = appState.people.find(p => p.id === currentModalPersonId);
+      if (!person) return;
+
+      const recId = document.getElementById('pm-rec-id').value;
+      const category = document.getElementById('pm-rec-category').value;
+      const period = document.getElementById('pm-rec-period').value.trim();
+      const amountRaw = document.getElementById('pm-rec-amount').value.trim();
+      const amount = amountRaw === '' ? null : Number(amountRaw);
+      const note = document.getElementById('pm-rec-note').value.trim();
+      const today = new Date().toISOString().slice(0, 10);
+
+      person.supportRecords = person.supportRecords || [];
+
+      if (recId) {
+        const idx = person.supportRecords.findIndex(r => r.id === recId);
+        if (idx !== -1) {
+          person.supportRecords[idx] = {
+            ...person.supportRecords[idx],
+            category,
+            period,
+            amount,
+            note,
+            updatedAt: today
+          };
+          closePersonInlineRecordForm();
+          await persistState(`'${person.name}' 지원기록 수정 [${category} · ${period} · ${note}]`);
+        }
+      } else {
+        person.supportRecords.unshift({
+          id: `rec_${Date.now()}_${Math.random().toString(36).slice(2, 5)}`,
+          category,
+          period,
+          amount,
+          note,
+          updatedAt: today
+        });
+        closePersonInlineRecordForm();
+        await persistState(`'${person.name}' 새 지원기록 추가 [${category} · ${period} · ${note}]`);
+      }
+    };
+
+    window.deletePersonInlineRecord = async function(btnEl, recId) {
+      if (!ensureEditPermission()) return;
+      const person = appState.people.find(p => p.id === currentModalPersonId);
+      if (!person) return;
+
+      if (btnEl.dataset.confirmed !== 'true') {
+        btnEl.dataset.confirmed = 'true';
+        btnEl.textContent = '확인';
+        btnEl.classList.add('bg-rose-600', 'text-white', 'border-rose-600');
+        setTimeout(() => {
+          btnEl.dataset.confirmed = 'false';
+          btnEl.innerHTML = `<i data-lucide="trash-2" class="w-3 h-3"></i> 삭제`;
+          btnEl.classList.remove('bg-rose-600', 'text-white', 'border-rose-600');
+          lucide.createIcons();
+        }, 3000);
+        return;
+      }
+
+      const targetRec = (person.supportRecords || []).find(r => r.id === recId);
+      person.supportRecords = (person.supportRecords || []).filter(r => r.id !== recId);
+      await persistState(`'${person.name}' 지원기록 삭제 [${targetRec ? targetRec.category + ' · ' + targetRec.note : ''}]`);
+    };
+
+    window.openAddStaffModal = function(isOutOfRoster = false) {
+      if (!ensureEditPermission()) return;
+      currentModalPersonId = null;
+      populateBranchSelect();
+
+      document.getElementById('pm-avatar').textContent = '+';
+      document.getElementById('pm-title-name').textContent = '새 간사 / 수혜자 등록';
+      document.getElementById('pm-role-badge').classList.add('hidden');
+      document.getElementById('pm-subtitle').textContent = '2026 연차별 간사 현황 또는 현황표 외 풀링비 수혜자 추가';
+
+      document.getElementById('edit-person-id').value = '';
+      document.getElementById('edit-name').value = '';
+      document.getElementById('edit-branch').value = isOutOfRoster ? 'out_of_roster' : 'hq';
+      document.getElementById('edit-tenure').value = '';
+      document.getElementById('edit-role').value = isOutOfRoster ? '안식년' : '';
+      document.getElementById('edit-track').value = '미지정';
+      document.getElementById('edit-note').value = '';
+
+      setPersonModalMode('edit', true);
+
+      const modal = document.getElementById('person-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      lucide.createIcons();
+    };
+
+    window.switchPersonModalToProfileEdit = function() {
+      if (!ensureEditPermission()) return;
+      const person = appState.people.find(p => p.id === currentModalPersonId);
+      if (!person) return;
+
+      populateBranchSelect();
+      document.getElementById('edit-person-id').value = person.id;
+      document.getElementById('edit-name').value = person.name;
+      document.getElementById('edit-branch').value = person.branchId;
+      document.getElementById('edit-tenure').value = (person.tenure !== null && person.tenure !== undefined) ? person.tenure : '';
+      document.getElementById('edit-role').value = person.role || '';
+      document.getElementById('edit-track').value = person.track || '미지정';
+      document.getElementById('edit-note').value = person.note || '';
+
+      setPersonModalMode('edit', false);
+      lucide.createIcons();
+    };
+
+    function setPersonModalMode(mode, isNew = false) {
+      const isEdit = mode === 'edit';
+      document.getElementById('pm-mode-badge').textContent = isEdit ? (isNew ? '신규 등록' : '기본 정보 수정') : '지원기록 관리';
+      document.getElementById('pm-mode-badge').className = isEdit
+        ? 'px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-400 text-amber-950'
+        : 'px-2 py-0.5 rounded-full text-[10px] font-bold bg-white/15 text-white';
+
+      document.getElementById('pm-view-body').classList.toggle('hidden', isEdit);
+      document.getElementById('pm-edit-form').classList.toggle('hidden', !isEdit);
+
+      document.getElementById('pm-btn-switch-edit').classList.toggle('hidden', isEdit);
+      document.getElementById('pm-btn-delete').classList.toggle('hidden', !isEdit || isNew);
+      document.getElementById('pm-btn-cancel-edit').classList.toggle('hidden', !isEdit);
+      document.getElementById('pm-btn-save').classList.toggle('hidden', !isEdit);
+      document.getElementById('pm-btn-close').classList.toggle('hidden', isEdit);
+    }
+
+    window.cancelPersonProfileEdit = function() {
+      if (!currentModalPersonId) {
+        hidePersonModal();
+      } else {
+        setPersonModalMode('view');
+      }
+    };
+
+    window.savePersonProfileEdit = async function(e) {
+      e.preventDefault();
+      const id = document.getElementById('edit-person-id').value;
+      const name = document.getElementById('edit-name').value.trim();
+      const branchId = document.getElementById('edit-branch').value;
+      const tenureRaw = document.getElementById('edit-tenure').value.trim();
+      const tenure = tenureRaw === '' ? null : Number(tenureRaw);
+      const role = document.getElementById('edit-role').value.trim();
+      const track = document.getElementById('edit-track').value;
+      const note = document.getElementById('edit-note').value.trim();
+      const branchName = getBranchDef(branchId).name;
+
+      if (id) {
+        const idx = appState.people.findIndex(p => p.id === id);
+        if (idx !== -1) {
+          appState.people[idx] = {
+            ...appState.people[idx],
+            name,
+            branchId,
+            tenure,
+            role,
+            track,
+            note
+          };
+          setPersonModalMode('view');
+          await persistState(`'${name}' 기본 정보 수정 (${branchName})`);
+        }
+      } else {
+        const newPerson = {
+          id: `staff_${Date.now()}`,
+          name,
+          branchId,
+          tenure,
+          role,
+          track,
+          note,
+          supportRecords: []
+        };
+        appState.people.push(newPerson);
+        currentModalPersonId = newPerson.id;
+        setPersonModalMode('view');
+        await persistState(`신규 간사/수혜자 '${name}' 등록 (${branchName})`);
+      }
+    };
+
+    window.confirmDeletePerson = async function() {
+      const id = document.getElementById('edit-person-id').value;
+      const person = appState.people.find(p => p.id === id);
+      if (!person) return;
+
+      const btn = document.getElementById('pm-btn-delete');
+      if (btn.dataset.confirmed !== 'true') {
+        btn.dataset.confirmed = 'true';
+        btn.innerHTML = `<i data-lucide="alert-triangle" class="w-3.5 h-3.5"></i> 정말 삭제하려면 다시 클릭`;
+        btn.classList.add('bg-rose-600', 'text-white');
+        lucide.createIcons();
+        setTimeout(() => {
+          btn.dataset.confirmed = 'false';
+          btn.innerHTML = `<i data-lucide="trash-2" class="w-3.5 h-3.5"></i> 간사 삭제`;
+          btn.classList.remove('bg-rose-600', 'text-white');
+          lucide.createIcons();
+        }, 3500);
+        return;
+      }
+
+      appState.people = appState.people.filter(p => p.id !== id);
+      hidePersonModal();
+      await persistState(`'${person.name}' 간사 데이터 삭제`);
+    };
+
+    window.hidePersonModal = function() {
+      currentModalPersonId = null;
+      const modal = document.getElementById('person-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    };
+
+    /**
+     * 10. GLOBAL QUICK SUPPORT RECORD MODAL & LEDGER ACTIONS
+     */
+    window.setQrTargetMode = function(mode) {
+      qrTargetMode = mode;
+      const selBtn = document.getElementById('qr-mode-select-btn');
+      const batBtn = document.getElementById('qr-mode-batch-btn');
+      const selWrap = document.getElementById('qr-select-wrapper');
+      const batWrap = document.getElementById('qr-batch-wrapper');
+
+      if (mode === 'select') {
+        selBtn.className = 'px-2.5 py-1 rounded-md bg-white text-[#093668] font-bold shadow-2xs cursor-pointer';
+        batBtn.className = 'px-2.5 py-1 rounded-md text-slate-600 font-semibold cursor-pointer';
+        selWrap.classList.remove('hidden');
+        batWrap.classList.add('hidden');
+      } else {
+        batBtn.className = 'px-2.5 py-1 rounded-md bg-white text-[#093668] font-bold shadow-2xs cursor-pointer';
+        selBtn.className = 'px-2.5 py-1 rounded-md text-slate-600 font-semibold cursor-pointer';
+        batWrap.classList.remove('hidden');
+        selWrap.classList.add('hidden');
+      }
+    };
+
+    function populatePersonSelectDropdown(selectedId = null) {
+      const select = document.getElementById('qr-person-select');
+      const sorted = [...appState.people].sort((a, b) => a.name.localeCompare(b.name, 'ko'));
+      select.innerHTML = sorted.map(p => {
+        const b = getBranchDef(p.branchId);
+        const label = p.branchId === 'out_of_roster' ? `${p.name} (현황표 외 · ${p.role || '기타'})` : `${p.name} (${b.name}${p.tenure ? ' · ' + p.tenure + '년차' : ''})`;
+        return `<option value="${p.id}" ${p.id === selectedId ? 'selected' : ''}>${label}</option>`;
+      }).join('');
+    }
+
+    window.openQuickRecordModal = function() {
+      if (!ensureEditPermission()) return;
+      document.getElementById('qr-modal-title').innerHTML = `<i data-lucide="plus-circle" class="w-5 h-5 text-cyan-300"></i> 풀링비 지원기록 추가`;
+      document.getElementById('qr-edit-person-id').value = '';
+      document.getElementById('qr-edit-record-id').value = '';
+      document.getElementById('qr-target-section').classList.remove('hidden');
+
+      setQrTargetMode('select');
+      populatePersonSelectDropdown();
+      populateCategorySelect(document.getElementById('qr-category'));
+
+      document.getElementById('qr-names-text').value = '';
+      document.getElementById('qr-category').value = '안식년';
+      document.getElementById('qr-period').value = '2027.01';
+      document.getElementById('qr-amount').value = '';
+      document.getElementById('qr-note').value = '';
+
+      const modal = document.getElementById('quick-record-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      lucide.createIcons();
+    };
+
+    window.openEditSingleRecord = function(personId, recordId) {
+      if (!ensureEditPermission()) return;
+      const person = appState.people.find(p => p.id === personId);
+      if (!person) return;
+      const rec = (person.supportRecords || []).find(r => r.id === recordId);
+      if (!rec) return;
+
+      document.getElementById('qr-modal-title').innerHTML = `<i data-lucide="edit-2" class="w-5 h-5 text-amber-300"></i> 지원기록 수정 (${person.name})`;
+      document.getElementById('qr-edit-person-id').value = person.id;
+      document.getElementById('qr-edit-record-id').value = rec.id;
+      document.getElementById('qr-target-section').classList.add('hidden');
+
+      populateCategorySelect(document.getElementById('qr-category'));
+      document.getElementById('qr-category').value = rec.category;
+      document.getElementById('qr-period').value = rec.period || '';
+      document.getElementById('qr-amount').value = rec.amount || '';
+      document.getElementById('qr-note').value = rec.note || '';
+
+      const modal = document.getElementById('quick-record-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      lucide.createIcons();
+    };
+
+    window.hideQuickRecordModal = function() {
+      const modal = document.getElementById('quick-record-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    };
+
+    window.submitQuickRecordForm = async function(e) {
+      e.preventDefault();
+      const editPersonId = document.getElementById('qr-edit-person-id').value;
+      const editRecordId = document.getElementById('qr-edit-record-id').value;
+
+      const category = document.getElementById('qr-category').value;
+      const period = document.getElementById('qr-period').value.trim();
+      const amountRaw = document.getElementById('qr-amount').value.trim();
+      const amount = amountRaw === '' ? null : Number(amountRaw);
+      const note = document.getElementById('qr-note').value.trim();
+      const today = new Date().toISOString().slice(0, 10);
+
+      if (editPersonId && editRecordId) {
+        const person = appState.people.find(p => p.id === editPersonId);
+        if (person) {
+          const idx = (person.supportRecords || []).findIndex(r => r.id === editRecordId);
+          if (idx !== -1) {
+            person.supportRecords[idx] = {
+              ...person.supportRecords[idx],
+              category,
+              period,
+              amount,
+              note,
+              updatedAt: today
+            };
+            hideQuickRecordModal();
+            await persistState(`'${person.name}' 지원기록 수정 [${category} · ${period} · ${note}]`);
+          }
+        }
+        return;
+      }
+
+      if (qrTargetMode === 'select') {
+        const personId = document.getElementById('qr-person-select').value;
+        const person = appState.people.find(p => p.id === personId);
+        if (!person) return;
+
+        person.supportRecords = person.supportRecords || [];
+        person.supportRecords.unshift({
+          id: `rec_${Date.now()}_${Math.random().toString(36).slice(2, 5)}`,
+          category,
+          period,
+          amount,
+          note,
+          updatedAt: today
+        });
+
+        hideQuickRecordModal();
+        await persistState(`'${person.name}' 새 지원기록 추가 [${category} · ${period} · ${note}]`);
+      } else {
+        const rawNames = document.getElementById('qr-names-text').value;
+        const names = rawNames.split(/[\n,]+/).map(s => s.trim()).filter(Boolean);
+        if (names.length === 0) {
+          showToast('대상 간사 이름을 입력해주세요.', 'error');
+          return;
+        }
+
+        names.forEach(name => {
+          let person = appState.people.find(p => p.name === name);
+          if (!person) {
+            person = {
+              id: `out_${Date.now()}_${Math.random().toString(36).slice(2, 5)}`,
+              name,
+              branchId: 'out_of_roster',
+              tenure: null,
+              role: category,
+              track: '미지정',
+              note: '지원기록 등록 시 자동 추가됨',
+              supportRecords: []
+            };
+            appState.people.push(person);
+          }
+          person.supportRecords = person.supportRecords || [];
+          person.supportRecords.unshift({
+            id: `rec_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+            category,
+            period,
+            amount,
+            note,
+            updatedAt: today
+          });
+        });
+
+        hideQuickRecordModal();
+        await persistState(`[${category} · ${period}] 지원기록 일괄 등록 (${names.join(', ')})`);
+      }
+    };
+
+    window.deleteSingleRecordFromLedger = async function(btnEl, personId, recId) {
+      if (!ensureEditPermission()) return;
+      const person = appState.people.find(p => p.id === personId);
+      if (!person) return;
+
+      if (btnEl.dataset.confirmed !== 'true') {
+        btnEl.dataset.confirmed = 'true';
+        btnEl.textContent = '확인';
+        btnEl.classList.add('bg-rose-600', 'text-white');
+        setTimeout(() => {
+          btnEl.dataset.confirmed = 'false';
+          btnEl.textContent = '삭제';
+          btnEl.classList.remove('bg-rose-600', 'text-white');
+        }, 3000);
+        return;
+      }
+
+      const target = (person.supportRecords || []).find(r => r.id === recId);
+      person.supportRecords = (person.supportRecords || []).filter(r => r.id !== recId);
+      await persistState(`'${person.name}' 지원기록 삭제 [${target ? target.category + ' · ' + target.note : ''}]`);
+    };
+
+    /**
+     * 11. SHARE / SELF-CONTAINED HTML EXPORT / JSON BACKUP
+     */
+    function updateShareSettingsUI() {
+      const urlInput = document.getElementById('share-url-input');
+      if (urlInput) urlInput.value = window.location.href;
+
+      const reqPw = !!(appState.settings && appState.settings.requirePassword);
+      const checkbox = document.getElementById('setting-require-pw');
+      if (checkbox) checkbox.checked = reqPw;
+
+      const pwBox = document.getElementById('pw-config-box');
+      if (pwBox) pwBox.classList.toggle('hidden', !reqPw);
+    }
+
+    window.openShareExportModal = function() {
+      updateShareSettingsUI();
+      document.getElementById('reset-confirm-box').classList.add('hidden');
+      const modal = document.getElementById('share-export-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      lucide.createIcons();
+    };
+
+    window.hideShareExportModal = function() {
+      const modal = document.getElementById('share-export-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    };
+
+    window.exportBakedHtmlFile = function() {
+      try {
+        const clone = document.documentElement.cloneNode(true);
+        const embeddedScript = clone.querySelector('#sfc-embedded-state');
+        if (embeddedScript) {
+          embeddedScript.textContent = JSON.stringify(appState);
+        }
+        clone.querySelectorAll('.fixed.inset-0').forEach(m => {
+          m.classList.add('hidden');
+          m.classList.remove('flex');
+        });
+
+        const htmlContent = '<!DOCTYPE html>\n' + clone.outerHTML;
+        const blob = new Blob([htmlContent], { type: 'text/html;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'index.html';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showToast('최신 지원기록이 포함된 index.html 파일이 다운로드되었습니다. GitHub Pages에 업로드해 공유하세요!', 'success');
+      } catch (err) {
+        console.error('HTML export failed:', err);
+        showToast('HTML 파일 내보내기 중 오류가 발생했습니다.', 'error');
+      }
+    };
+
+    window.copyShareUrl = function() {
+      const input = document.getElementById('share-url-input');
+      input.select();
+      input.setSelectionRange(0, 99999);
+      try {
+        document.execCommand('copy');
+        showToast('현재 페이지 주소가 복사되었습니다.', 'success');
+      } catch (err) {
+        showToast('주소창의 URL을 직접 복사해주세요.', 'error');
+      }
+    };
+
+    window.updateAccessSettings = async function() {
+      const reqPw = document.getElementById('setting-require-pw').checked;
+      appState.settings = {
+        ...(appState.settings || { editPassword: 'sfc2026' }),
+        requirePassword: reqPw
+      };
+      updateShareSettingsUI();
+      await persistState(`편집 잠금 비밀번호 설정 변경 (${reqPw ? '사용' : '해제'})`);
+    };
+
+    window.changeEditPassword = async function() {
+      const newPw = document.getElementById('new-pw-input').value.trim();
+      if (!newPw) {
+        showToast('새 비밀번호를 입력해주세요.', 'error');
+        return;
+      }
+      appState.settings = {
+        ...(appState.settings || { requirePassword: true }),
+        editPassword: newPw
+      };
+      document.getElementById('new-pw-input').value = '';
+      await persistState('편집 관리자 비밀번호 변경 완료');
+    };
+
+    window.exportDataJson = function() {
+      const blob = new Blob([JSON.stringify(appState, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      const dateStr = new Date().toISOString().slice(0, 10);
+      a.href = url;
+      a.download = `SFC_간사현황_지원기록백업_${dateStr}.json`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('JSON 백업 파일이 다운로드되었습니다.', 'success');
+    };
+
+    window.importDataJson = function(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = async (e) => {
+        try {
+          const parsed = JSON.parse(e.target.result);
+          if (!parsed || !Array.isArray(parsed.people)) {
+            showToast('올바른 백업 JSON 파일 형식이 아닙니다.', 'error');
+            return;
+          }
+          appState = {
+            people: parsed.people,
+            settings: parsed.settings || appState.settings,
+            logs: parsed.logs || []
+          };
+          hideShareExportModal();
+          await persistState(`JSON 백업 파일(${file.name})에서 데이터 복원 완료`);
+        } catch (err) {
+          showToast('JSON 파일을 읽는 중 오류가 발생했습니다.', 'error');
+        }
+      };
+      reader.readAsText(file);
+    };
+
+    window.executeResetToSeed = async function() {
+      const currentSettings = appState.settings;
+      appState = buildInitialSeedState();
+      appState.settings = currentSettings;
+      hideShareExportModal();
+      await persistState('초기 원본 데이터(2026.10.07 현황 + 75회기 결산 + 11·12월 안식년 추가)로 복구 완료');
+    };
+
+    window.openSettlementModal = function() {
+      const modal = document.getElementById('settlement-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    };
+
+    window.hideSettlementModal = function() {
+      const modal = document.getElementById('settlement-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    };
+
+    // ESC key closes modals
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        hidePersonModal();
+        hideQuickRecordModal();
+        hideShareExportModal();
+        hidePwPromptModal();
+        hideSettlementModal();
+      }
+    });
+
+    // Boot Application
+    window.addEventListener('DOMContentLoaded', () => {
+      lucide.createIcons();
+      renderAll();
+      initOptionalFirebase();
+    });
+  </script>
+</body>
+</html>
